@@ -26,6 +26,8 @@ def _precompute_curved_rays(
     mass: float,
     num_steps: int,
     step_coeff: float,
+    h_max: float = 1.4,
+    r_escape: float = 14.0,
 ) -> dict[str, torch.Tensor]:
     """Precompute curved ray trajectories for all training cameras when mass is fixed."""
     origins_list, dirs_list = [], []
@@ -44,8 +46,9 @@ def _precompute_curved_rays(
             num_steps=num_steps,
             step_coeff=step_coeff,
             h_min=0.02,
-            h_max=0.55,
+            h_max=h_max,
             horizon_eps=0.02,
+            r_escape=r_escape,
         )
         pos = traj["pos"]
         vel = traj["vel"]
@@ -55,7 +58,7 @@ def _precompute_curved_rays(
         p1 = pos[1:]
         mid_alive = 0.5 * (alive[:-1] + alive[1:])
         r_mid = torch.linalg.norm(0.5 * (p0 + p1), dim=-1)
-        active = (r_mid < 10.5) & (mid_alive > 1e-3)
+        active = (r_mid < 10.5) & (mid_alive > 1e-3) & (h > 0.0)
         # Precompute osculating acc_mid & tidal_J for active segments
         acc_mid, tidal_J = compute_local_ray_transfer(
             0.5 * (p0 + p1), vel[:-1], h, 2.0 * mass

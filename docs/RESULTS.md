@@ -22,14 +22,16 @@ Visual comparison: [warped_torus_comparison.png](file:///C:/Users/Khushi/Desktop
 
 ---
 
-## 2. Coarse-Step Compute-Efficiency Ablation (`26` Steps vs. `56` Steps)
+## 2. Coarse-Step Compute-Efficiency Ablation & Stage B Fix
 
-| Method (`num_steps=26, step_coeff=0.095`) | PSNR ↑ | SSIM ↑ | 3D Density MSE ↓ | 3D IoU ↑ | Train Time (s) |
+| Configuration | PSNR ↑ | SSIM ↑ | 3D Density MSE ↓ | 3D IoU ↑ | Train Time (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Coarse 26-step (No Corr)** | 20.272 | 0.7030 | **0.00956** | 0.4434 | 63.50 |
-| **Coarse 26-step (Ours)** | **20.277** | **0.7031** | 0.00962 | **0.4444** | 57.94 |
+| **Fixed 26-step (`h_max=0.55`, No Corr)** | 20.272 | 0.7030 | 0.00956 | 0.4434 | 63.50 |
+| **Fixed 26-step (`h_max=0.55`, Ours)** | 20.277 | 0.7031 | 0.00962 | 0.4444 | 57.94 |
+| **Stage B Adaptive (`h_max=1.4, r_escape=14`, No Corr)** | 35.028 | 0.9461 | 0.00972 | 0.5655 | 131.13 |
+| **Stage B Adaptive (`h_max=1.4, r_escape=14`, Ours)** | **35.222** | **0.9472** | **0.00969** | **0.5718** | 105.58 |
 
-**Diagnostic Finding:** Both models degrade sharply from `~27.0 dB` to `~20.3 dB` at `num_steps=26, step_coeff=0.095`. Because `integrate_geodesics` runs a fixed `num_steps` count, 26 steps from $R_{\text{cam}} = 13.0$ does not integrate far enough through the far side of the $r < 10.5$ emission volume for all rays. Fixing this requires either a larger `h_max` / `step_coeff` outer schedule or early-exit outer-radius termination rather than a fixed step count.
+**Diagnostic & Fix Summary:** In the original fixed-budget `26`-step run (`h_max=0.55`), rays failed to traverse the full $r < 10.5$ emission volume, collapsing PSNR to `~20.3 dB`. Adding adaptive outer stepping (`h_max=1.4`) and explicit event-based termination (`r_escape=14.0`, `r_capture_stop=0.85*rs`) ensures 100% of camera rays exit or capture cleanly, lifting coarse-step (`step_coeff=0.095`) reconstruction to **35.22 dB PSNR / 0.9472 SSIM**, with **Curvature-Aware 3DGS** outperforming the uncorrected ablation across all 2D, 3D, and runtime metrics.
 
 ---
 

@@ -66,17 +66,19 @@ def render_neural_field(
         num_steps=num_steps,
         step_coeff=step_coeff,
         h_min=0.02,
-        h_max=0.5,
+        h_max=1.4,
         horizon_eps=0.02,
+        r_escape=14.0,
     )
     pos = traj["pos"]       # [S+1, N, 3]
     alive = traj["alive"]   # [S+1, N]
+    h = traj["h"]           # [S, N]
     mid_pos = 0.5 * (pos[:-1] + pos[1:])
     ds = torch.linalg.norm(pos[1:] - pos[:-1], dim=-1)
     mid_alive = 0.5 * (alive[:-1] + alive[1:])
 
     r_mid = torch.linalg.norm(mid_pos, dim=-1)
-    in_bounds = (r_mid < r_bound) & (r_mid > 0.5)
+    in_bounds = (r_mid < r_bound) & (r_mid > 0.5) & (h > 0.0)
 
     sigma = torch.zeros_like(ds)
     rgb = torch.zeros((*ds.shape, 3), dtype=ds.dtype, device=ds.device)

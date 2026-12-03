@@ -283,12 +283,14 @@ def render_gaussians_curved(
     scene: GaussianScene,
     origins: torch.Tensor,
     dirs: torch.Tensor,
-    num_steps: int = 56,
+    num_steps: int = 80,
     step_coeff: float = 0.045,
+    h_max: float = 1.4,
+    r_escape: float = 14.0,
     use_curvature_correction: bool = True,
     use_checkpoint: bool = False,
 ) -> torch.Tensor:
-    """Render GaussianScene along curved Schwarzschild geodesics."""
+    """Render GaussianScene along curved Schwarzschild geodesics with event termination."""
     mass = scene.mass
     rs = 2.0 * mass
     traj = integrate_geodesics(
@@ -298,25 +300,27 @@ def render_gaussians_curved(
         num_steps=num_steps,
         step_coeff=step_coeff,
         h_min=0.02,
-        h_max=0.55,
+        h_max=h_max,
         horizon_eps=0.02,
+        r_escape=r_escape,
         use_checkpoint=use_checkpoint,
     )
-    pos = traj["pos"]       # [S+1, N, 3]
-    vel = traj["vel"]       # [S+1, N, 3]
-    alive = traj["alive"]   # [S+1, N]
-    h_all = traj["h"]       # [S, N]
+    pos = traj["pos"]       # [S_run+1, N, 3]
+    vel = traj["vel"]       # [S_run+1, N, 3]
+    alive = traj["alive"]   # [S_run+1, N]
+    h_all = traj["h"]       # [S_run, N]
+    s_run = h_all.shape[0]
 
     R, inv_s = scene.precision_factors()
     opac, cols = scene.opacities, scene.colors
 
     taus = []
     rgbs = []
-    for s in range(num_steps):
+    for s in range(s_run):
         p0, p1 = pos[s], pos[s + 1]
         mid_alive = 0.5 * (alive[s] + alive[s + 1])
         r_mid = torch.linalg.norm(0.5 * (p0 + p1), dim=-1)
-        active = (r_mid < 10.5) & (mid_alive > 1e-3)
+        active = (r_mid < 10.5) & (mid_alive > 1e-3) & (h_all[s] > 0.0)
 
         tau_s = torch.zeros_like(mid_alive)
         rgb_s = torch.zeros((p0.shape[0], 3), dtype=p0.dtype, device=p0.device)

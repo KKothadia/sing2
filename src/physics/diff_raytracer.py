@@ -61,6 +61,8 @@ def _rk4_chunk(
     h_min: float,
     h_max: float,
     horizon_eps: float,
+    r_escape: float | None = None,
+    r_capture_stop: float | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Run a chunk of RK4 steps, returning (pos_traj, vel_traj, alive_traj, h_traj)."""
     pos_list = []
@@ -69,20 +71,36 @@ def _rk4_chunk(
     h_list = []
 
     alive = torch.ones(pos.shape[0], dtype=pos.dtype, device=pos.device)
+    active = torch.ones(pos.shape[0], dtype=torch.bool, device=pos.device)
+
     for _ in range(n_steps):
         r = torch.linalg.norm(pos, dim=-1, keepdim=True)
         h = torch.clamp(step_coeff * r, min=h_min, max=h_max)
-        next_pos, next_vel = rk4_step_torch(pos, vel, h, rs)
+
+        if r_escape is not None or r_capture_stop is not None:
+            r_flat = r.squeeze(-1)
+            radial_out = (pos * vel).sum(dim=-1) > 0.0
+            if r_escape is not None:
+                active = active & ~((r_flat > r_escape) & radial_out)
+            if r_capture_stop is not None:
+                active = active & ~(r_flat < r_capture_stop)
+
+        act_col = active.unsqueeze(-1)
+        h_eff = torch.where(act_col, h, torch.zeros_like(h))
+
+        next_pos_raw, next_vel_raw = rk4_step_torch(pos, vel, h_eff, rs)
+        next_pos = torch.where(act_col, next_pos_raw, pos)
+        next_vel = torch.where(act_col, next_vel_raw, vel)
 
         r_next = torch.linalg.norm(next_pos, dim=-1)
         # Smooth horizon absorption factor: 1 outside horizon, 0 inside
         step_alive = torch.sigmoid((r_next - rs) / horizon_eps)
-        alive = alive * step_alive
+        alive = torch.where(active, alive * step_alive, alive)
 
         pos_list.append(next_pos)
         vel_list.append(next_vel)
         alive_list.append(alive)
-        h_list.append(h.squeeze(-1))
+        h_list.append(h_eff.squeeze(-1))
         pos, vel = next_pos, next_vel
 
     return (
@@ -100,18 +118,28 @@ def integrate_geodesics(
     num_steps: int = 80,
     step_coeff: float = 0.04,
     h_min: float = 0.02,
-    h_max: float = 0.6,
+    h_max: float = 1.2,
     horizon_eps: float = 0.03,
+    r_escape: float | None = None,
+    r_capture_stop: float | None = None,
     use_checkpoint: bool = False,
     chunk_size: int = 20,
 ) -> dict[str, torch.Tensor]:
-    """Integrate [N, 3] null geodesics and return full trajectory tensors.
+    """Integrate [N, 3] null geodesics with adaptive stepping and optional
+    explicit event-based termination.
+
+    When r_escape is provided, rays moving outward with r > r_escape are marked
+    escaped and frozen; when r_capture_stop is provided (defaults to 0.85 * rs
+    if r_escape is set), captured rays are frozen. The loop exits early once all
+    rays in the batch have terminated.
 
     Returns dict with:
-      - pos: [S+1, N, 3]
-      - vel: [S+1, N, 3]
-      - alive: [S+1, N] smooth survival probability (1 = not captured by horizon)
-      - h: [S, N] step sizes
+      - pos: [S_run+1, N, 3]
+      - vel: [S_run+1, N, 3]
+      - alive: [S_run+1, N] smooth survival probability (1 = not captured by horizon)
+      - h: [S_run, N] step sizes (0 for already-terminated rays)
+      - outcome: [N] int8 (0 = max_steps, 1 = captured, 2 = escaped)
+      - steps_taken: [N] int64 number of active steps per ray
     """
     if not isinstance(mass, torch.Tensor):
         mass_t = torch.tensor(mass, dtype=pos0.dtype, device=pos0.device)
@@ -119,11 +147,18 @@ def integrate_geodesics(
         mass_t = mass
     rs = 2.0 * mass_t
 
+    if r_escape is not None and r_capture_stop is None:
+        r_capture_stop = 0.85 * float(rs.detach().item())
+
     pos_chunks = [pos0.unsqueeze(0)]
     vel_chunks = [vel0.unsqueeze(0)]
     alive0 = torch.sigmoid((torch.linalg.norm(pos0, dim=-1) - rs) / horizon_eps)
     alive_chunks = [alive0.unsqueeze(0)]
     h_chunks = []
+
+    n_rays = pos0.shape[0]
+    outcome = torch.zeros(n_rays, dtype=torch.int8, device=pos0.device)
+    steps_taken = torch.zeros(n_rays, dtype=torch.int64, device=pos0.device)
 
     cur_pos, cur_vel = pos0, vel0
     cur_alive = alive0
@@ -143,11 +178,22 @@ def integrate_geodesics(
                 h_min,
                 h_max,
                 horizon_eps,
+                r_escape,
+                r_capture_stop,
                 use_reentrant=False,
             )
         else:
             p_c, v_c, a_c, h_c = _rk4_chunk(
-                cur_pos, cur_vel, rs, n_sub, step_coeff, h_min, h_max, horizon_eps
+                cur_pos,
+                cur_vel,
+                rs,
+                n_sub,
+                step_coeff,
+                h_min,
+                h_max,
+                horizon_eps,
+                r_escape,
+                r_capture_stop,
             )
         # Chain cumulative survival across chunks
         a_c = a_c * cur_alive.unsqueeze(0)
@@ -155,17 +201,35 @@ def integrate_geodesics(
         vel_chunks.append(v_c)
         alive_chunks.append(a_c)
         h_chunks.append(h_c)
+        steps_taken = steps_taken + (h_c > 0.0).sum(dim=0)
 
         cur_pos = p_c[-1]
         cur_vel = v_c[-1]
         cur_alive = a_c[-1]
         steps_done += n_sub
 
+        if r_escape is not None or r_capture_stop is not None:
+            r_cur = torch.linalg.norm(cur_pos, dim=-1)
+            radial_out = (cur_pos * cur_vel).sum(dim=-1) > 0.0
+            still_active = torch.ones(n_rays, dtype=torch.bool, device=pos0.device)
+            if r_escape is not None:
+                escaped = (r_cur > r_escape) & radial_out
+                outcome = torch.where((outcome == 0) & escaped, torch.tensor(2, dtype=torch.int8, device=pos0.device), outcome)
+                still_active = still_active & ~escaped
+            if r_capture_stop is not None:
+                captured = r_cur < r_capture_stop
+                outcome = torch.where((outcome == 0) & captured, torch.tensor(1, dtype=torch.int8, device=pos0.device), outcome)
+                still_active = still_active & ~captured
+            if not torch.any(still_active):
+                break
+
     return {
         "pos": torch.cat(pos_chunks, dim=0),
         "vel": torch.cat(vel_chunks, dim=0),
         "alive": torch.cat(alive_chunks, dim=0),
         "h": torch.cat(h_chunks, dim=0),
+        "outcome": outcome,
+        "steps_taken": steps_taken,
     }
 
 

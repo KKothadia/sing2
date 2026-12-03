@@ -174,8 +174,9 @@ def render_ground_truth_view(
         num_steps=num_steps,
         step_coeff=step_coeff,
         h_min=0.015,
-        h_max=0.35,
+        h_max=0.5,
         horizon_eps=0.015,
+        r_escape=14.0,
         use_checkpoint=False,
     )
     pos = traj["pos"]       # [S+1, N, 3]

@@ -2,7 +2,7 @@
 
 **Working Title:** *Differentiable Curved-Ray 3D Gaussian Splatting for Physics-Aware 3D Reconstruction*  
 **Track:** Schwarzschild General Relativistic Null Geodesics (extending the *Singularity* WebGPU ray tracer)  
-**Repository:** `c:\Users\Khushi\Desktop\My Projects\sing2` (remote: `https://github.com/KKothadia/sing2`)
+**Repository:** (remote: `https://github.com/KKothadia/sing2`)
 
 ---
 

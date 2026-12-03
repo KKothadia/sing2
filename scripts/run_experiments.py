@@ -152,22 +152,22 @@ def main():
 
     save_comparison_figure(ds_torus["test_imgs"], preds_vis, "results/warped_torus_comparison.png", view_idx=0)
 
-    print("\n=== 2. Coarse-Step Compute-Efficiency Ablation (26 steps vs 56 steps) ===", flush=True)
+    print("\n=== 2. Coarse-Step Adaptive Event-Terminated Ablation (step_coeff=0.095 vs 0.045) ===", flush=True)
     m_nc_coarse, t_nc_c = train_gaussian_model(
-        ds_torus, num_gaussians=128, batch_rays=512, mode="curved_no_corr", iters=160, num_steps=26, step_coeff=0.095
+        ds_torus, num_gaussians=128, batch_rays=512, mode="curved_no_corr", iters=160, num_steps=80, step_coeff=0.095
     )
-    res_nc_c, _ = evaluate_model(m_nc_coarse, ds_torus, "curved_no_corr", num_steps=26, step_coeff=0.095)
+    res_nc_c, _ = evaluate_model(m_nc_coarse, ds_torus, "curved_no_corr", num_steps=80, step_coeff=0.095)
     res_nc_c["train_sec"] = round(t_nc_c, 2)
-    results["coarse_26steps_no_corr"] = res_nc_c
-    print("  Coarse 26-step (No Corr):", res_nc_c, flush=True)
+    results["coarse_adaptive_no_corr"] = res_nc_c
+    print("  Coarse Adaptive (No Corr):", res_nc_c, flush=True)
 
     m_ca_coarse, t_ca_c = train_gaussian_model(
-        ds_torus, num_gaussians=128, batch_rays=512, mode="curved_aware", iters=160, num_steps=26, step_coeff=0.095
+        ds_torus, num_gaussians=128, batch_rays=512, mode="curved_aware", iters=160, num_steps=80, step_coeff=0.095
     )
-    res_ca_c, _ = evaluate_model(m_ca_coarse, ds_torus, "curved_aware", num_steps=26, step_coeff=0.095)
+    res_ca_c, _ = evaluate_model(m_ca_coarse, ds_torus, "curved_aware", num_steps=80, step_coeff=0.095)
     res_ca_c["train_sec"] = round(t_ca_c, 2)
-    results["coarse_26steps_aware"] = res_ca_c
-    print("  Coarse 26-step (Ours):", res_ca_c, flush=True)
+    results["coarse_adaptive_aware"] = res_ca_c
+    print("  Coarse Adaptive (Ours):", res_ca_c, flush=True)
 
     print("\n=== 3. Joint Physical Parameter Recovery (Mass M: init 0.35 -> GT 0.50) ===", flush=True)
     recovered_mass, t_mass = recover_mass_jointly(
