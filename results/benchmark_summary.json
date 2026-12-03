@@ -1,0 +1,72 @@
+{
+  "straight_3dgs": {
+    "psnr": 20.425,
+    "ssim": 0.7182,
+    "density_mse_3d": 0.03625,
+    "iou_3d": 0.2433,
+    "render_ms_per_view": 428.4,
+    "train_sec": 102.64
+  },
+  "curved_neural_field": {
+    "psnr": 22.825,
+    "ssim": 0.7808,
+    "density_mse_3d": 0.00612,
+    "iou_3d": 0.5133,
+    "render_ms_per_view": 143.6,
+    "train_sec": 9.39
+  },
+  "curved_3dgs_no_corr": {
+    "psnr": 27.001,
+    "ssim": 0.8696,
+    "density_mse_3d": 0.00262,
+    "iou_3d": 0.7288,
+    "render_ms_per_view": 837.1,
+    "train_sec": 145.79
+  },
+  "curved_3dgs_aware": {
+    "psnr": 27.01,
+    "ssim": 0.8693,
+    "density_mse_3d": 0.00252,
+    "iou_3d": 0.7331,
+    "render_ms_per_view": 941.5,
+    "train_sec": 135.21
+  },
+  "coarse_26steps_no_corr": {
+    "psnr": 20.272,
+    "ssim": 0.703,
+    "density_mse_3d": 0.00956,
+    "iou_3d": 0.4434,
+    "render_ms_per_view": 350.7,
+    "train_sec": 63.5
+  },
+  "coarse_26steps_aware": {
+    "psnr": 20.277,
+    "ssim": 0.7031,
+    "density_mse_3d": 0.00962,
+    "iou_3d": 0.4444,
+    "render_ms_per_view": 403.3,
+    "train_sec": 57.94
+  },
+  "mass_recovery": {
+    "gt_mass": 0.5,
+    "init_mass": 0.35,
+    "recovered_mass": 0.5348,
+    "rel_error": 0.0697,
+    "elapsed_sec": 24.84
+  },
+  "spiral_sparse6_straight": {
+    "psnr": 17.116,
+    "ssim": 0.576,
+    "density_mse_3d": 0.03706,
+    "iou_3d": 0.2391,
+    "render_ms_per_view": 425.0
+  },
+  "spiral_sparse6_aware": {
+    "psnr": 21.562,
+    "ssim": 0.8066,
+    "density_mse_3d": 0.00983,
+    "iou_3d": 0.5162,
+    "render_ms_per_view": 949.6,
+    "train_sec": 128.73
+  }
+}
