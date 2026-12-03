@@ -153,6 +153,50 @@ def eval_synthetic_field(
         )
         return sigma, torch.clamp(rgb, 0.0, 1.0)
 
+    elif scene_name == "double_helix_spiral":
+        # 3D twin helical filaments spiraling vertically around the black hole
+        helix_y = 1.45 * torch.sin(phi - 0.55 * r_xz)
+        d1 = ((r_xz - 3.5) ** 2) / (0.65 ** 2) + ((py - helix_y) ** 2) / (0.38 ** 2)
+        d2 = ((r_xz - 3.5) ** 2) / (0.65 ** 2) + ((py + helix_y) ** 2) / (0.38 ** 2)
+        sigma = 1.45 * torch.exp(-0.5 * d1) + 1.35 * torch.exp(-0.5 * d2)
+
+        # Asymmetric bright knot to break azimuthal symmetry
+        knot = torch.tensor([-2.8, 0.9, -2.4], dtype=x.dtype, device=x.device)
+        sigma = sigma + 1.5 * torch.exp(-0.5 * ((x - knot) ** 2).sum(dim=-1) / (0.55 ** 2))
+
+        w1 = torch.exp(-0.5 * d1)
+        w2 = torch.exp(-0.5 * d2)
+        c1 = torch.tensor([1.0, 0.58, 0.22], dtype=x.dtype, device=x.device)
+        c2 = torch.tensor([0.30, 0.85, 0.95], dtype=x.dtype, device=x.device)
+        rgb = (w1.unsqueeze(-1) * c1 + w2.unsqueeze(-1) * c2) / (w1 + w2 + 1e-6).unsqueeze(-1)
+        return sigma, torch.clamp(rgb, 0.0, 1.0)
+
+    elif scene_name == "thick_tilted_torus":
+        # Held-out test geometry: 25-degree tilted double-ring torus + polar halo knots
+        tilt = math.radians(25.0)
+        ct, st = math.cos(tilt), math.sin(tilt)
+        ty = ct * py - st * pz
+        tz = st * py + ct * pz
+        r_tilt = torch.sqrt(px * px + tz * tz + 1e-8)
+        phi_tilt = torch.atan2(tz, px)
+
+        ring1 = ((r_tilt - 3.3) ** 2) / (0.55 ** 2) + (ty ** 2) / (0.32 ** 2)
+        ring2 = ((r_tilt - 5.0) ** 2) / (0.65 ** 2) + ((ty - 0.35 * torch.cos(2.0 * phi_tilt)) ** 2) / (0.30 ** 2)
+        mod = 1.0 + 0.5 * torch.sin(phi_tilt + 0.4)
+        sigma = 1.35 * mod * torch.exp(-0.5 * ring1) + 1.05 * torch.exp(-0.5 * ring2)
+
+        knot_a = torch.tensor([2.2, -1.6, -2.1], dtype=x.dtype, device=x.device)
+        knot_b = torch.tensor([-2.0, 1.7, 2.3], dtype=x.dtype, device=x.device)
+        sigma = sigma + 1.3 * torch.exp(-0.5 * ((x - knot_a) ** 2).sum(dim=-1) / (0.5 ** 2))
+        sigma = sigma + 1.3 * torch.exp(-0.5 * ((x - knot_b) ** 2).sum(dim=-1) / (0.5 ** 2))
+
+        t = torch.clamp((r_tilt - 2.4) / 3.2, 0.0, 1.0)
+        rgb = torch.stack(
+            [1.0 - 0.35 * t, 0.65 - 0.15 * t, 0.25 + 0.65 * t],
+            dim=-1,
+        )
+        return sigma, torch.clamp(rgb, 0.0, 1.0)
+
     else:
         raise ValueError(f"Unknown synthetic scene: {scene_name}")
 
@@ -162,7 +206,7 @@ def render_ground_truth_view(
     cam: Camera,
     scene_name: str = "warped_torus",
     mass: float = 0.5,
-    num_steps: int = 140,
+    num_steps: int = 180,
     step_coeff: float = 0.025,
 ) -> torch.Tensor:
     """Render a [H, W, 3] ground-truth image using fine-step curved-ray integration."""
@@ -181,14 +225,15 @@ def render_ground_truth_view(
     )
     pos = traj["pos"]       # [S+1, N, 3]
     alive = traj["alive"]   # [S+1, N]
+    h = traj["h"]           # [S, N]
     mid_pos = 0.5 * (pos[:-1] + pos[1:])  # [S, N, 3]
     ds = torch.linalg.norm(pos[1:] - pos[:-1], dim=-1)  # [S, N]
     mid_alive = 0.5 * (alive[:-1] + alive[1:])
 
     sigma, rgb = eval_synthetic_field(mid_pos, scene_name=scene_name)
-    # Mask outside active volume & inside horizon
+    # Mask outside active volume, inside horizon, and frozen steps
     r_mid = torch.linalg.norm(mid_pos, dim=-1)
-    sigma = sigma * mid_alive * (r_mid < 10.0).to(sigma.dtype)
+    sigma = sigma * mid_alive * ((r_mid < 10.0) & (h > 0.0)).to(sigma.dtype)
 
     alpha = 1.0 - torch.exp(-sigma * ds)  # [S, N]
     # Transmittance T_i = prod_{j<i} (1 - alpha_j)
@@ -207,8 +252,15 @@ def build_synthetic_dataset(
     height: int = 64,
     width: int = 64,
     cam_radius: float = 13.0,
+    noise_std: float = 0.0,
+    noise_seed: int = 123,
 ) -> dict:
-    """Create train/test multi-view dataset + 3D ground-truth voxel grid."""
+    """Create train/test multi-view dataset + 3D ground-truth voxel grid.
+
+    Optional Gaussian RGB noise (`noise_std`) is added only to training observations;
+    held-out test views remain clean ground truth.
+    """
+    gen = torch.Generator().manual_seed(noise_seed)
     train_cams = []
     train_imgs = []
     for i in range(n_train):
@@ -216,7 +268,11 @@ def build_synthetic_dataset(
         el = math.radians(15.0 + 45.0 * (0.5 + 0.5 * math.sin(2.0 * az)))
         cam = make_lookat_camera(cam_radius, az, el, height=height, width=width)
         train_cams.append(cam)
-        train_imgs.append(render_ground_truth_view(cam, scene_name=scene_name, mass=mass))
+        img = render_ground_truth_view(cam, scene_name=scene_name, mass=mass)
+        if noise_std > 0.0:
+            noise = torch.randn(img.shape, generator=gen, dtype=img.dtype) * noise_std
+            img = torch.clamp(img + noise, 0.0, 1.0)
+        train_imgs.append(img)
 
     test_cams = []
     test_imgs = []

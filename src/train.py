@@ -59,10 +59,11 @@ def _precompute_curved_rays(
         mid_alive = 0.5 * (alive[:-1] + alive[1:])
         r_mid = torch.linalg.norm(0.5 * (p0 + p1), dim=-1)
         active = (r_mid < 10.5) & (mid_alive > 1e-3) & (h > 0.0)
-        # Precompute osculating acc_mid & tidal_J for active segments
+        # Precompute osculating acc_mid, tidal_J, and jac_w once for fixed-mass runs
         acc_mid, tidal_J = compute_local_ray_transfer(
             0.5 * (p0 + p1), vel[:-1], h, 2.0 * mass
         )
+        jac_w = torch.clamp(torch.abs(torch.linalg.det(tidal_J)), 0.25, 4.0).pow(-0.5)
     return {
         "p0": p0,
         "p1": p1,
@@ -72,6 +73,31 @@ def _precompute_curved_rays(
         "active": active,
         "acc_mid": acc_mid,
         "tidal_J": tidal_J,
+        "jac_w": jac_w,
+    }
+
+
+def _precompute_straight_rays(
+    cams: list,
+    num_steps: int = 32,
+    t_max: float = 22.0,
+) -> dict[str, torch.Tensor]:
+    """Precompute active straight-ray segments for Baseline 1."""
+    origins_all = torch.cat([generate_camera_rays(c)[0] for c in cams], dim=0)
+    dirs_all = torch.cat([generate_camera_rays(c)[1] for c in cams], dim=0)
+    with torch.no_grad():
+        ts = torch.linspace(0.0, t_max, num_steps + 1, dtype=origins_all.dtype, device=origins_all.device)
+        pts = origins_all.unsqueeze(0) + ts.view(-1, 1, 1) * dirs_all.unsqueeze(0)
+        p0 = pts[:-1]
+        p1 = pts[1:]
+        r_mid = torch.linalg.norm(0.5 * (p0 + p1), dim=-1)
+        active = r_mid < 10.5
+        mid_alive = torch.ones_like(r_mid)
+    return {
+        "p0": p0,
+        "p1": p1,
+        "mid_alive": mid_alive,
+        "active": active,
     }
 
 
@@ -81,14 +107,11 @@ def _render_cached_gaussians(
     ray_idx: torch.Tensor,
     use_curvature_correction: bool = True,
 ) -> torch.Tensor:
-    """Fast single-pass vectorized rendering of a ray batch using precomputed geodesic segments."""
+    """Fast single-pass BLAS-vectorized rendering of a ray batch."""
     p0 = cache["p0"][:, ray_idx]            # [S, B, 3]
     p1 = cache["p1"][:, ray_idx]            # [S, B, 3]
-    h = cache["h"][:, ray_idx]              # [S, B]
     mid_alive = cache["mid_alive"][:, ray_idx]  # [S, B]
     active = cache["active"][:, ray_idx]    # [S, B]
-    acc_mid = cache["acc_mid"][:, ray_idx]  # [S, B, 3]
-    tidal_J = cache["tidal_J"][:, ray_idx]  # [S, B, 3, 3]
 
     S, B, _ = p0.shape
     R, inv_s = scene.precision_factors()
@@ -102,13 +125,17 @@ def _render_cached_gaussians(
         p1_a = p1[active]  # [M, 3]
         if use_curvature_correction:
             import math
+            h = cache["h"][:, ray_idx]
+            acc_mid = cache["acc_mid"][:, ray_idx]
+            tidal_J = cache["tidal_J"][:, ray_idx]
+            jac_w_all = cache["jac_w"][:, ray_idx]
+
             d_a = p1_a - p0_a
             ds_a = torch.linalg.norm(d_a, dim=-1) + 1e-8
             h2_a = (h[active] ** 2).unsqueeze(-1)
             acc_a = acc_mid[active]
-            J_a = tidal_J[active]
-            det_J = torch.linalg.det(J_a)
-            jac_w = torch.clamp(torch.abs(det_J), 0.25, 4.0).pow(-0.5)
+            J_a_T = tidal_J[active].transpose(-1, -2)  # [M, 3, 3]
+            jac_w = jac_w_all[active]
 
             inv_2sqrt3 = 0.5 / math.sqrt(3.0)
             t1 = 0.5 - inv_2sqrt3
@@ -117,14 +144,13 @@ def _render_cached_gaussians(
             x1 = p0_a + t1 * d_a - sag * h2_a * acc_a
             x2 = p0_a + t2 * d_a - sag * h2_a * acc_a
 
-            # Pre-combine J^T with R * inv_s: M_k = J_a^T @ (R * inv_s)
-            # diff_warped @ R * inv_s == diff @ (J_a^T @ R * inv_s)
+            W = R * inv_s.unsqueeze(1)  # [K, 3, 3]
             t_act = torch.zeros_like(ds_a)
             c_num = torch.zeros((p0_a.shape[0], 3), dtype=p0.dtype, device=p0.device)
             for x_q in (x1, x2):
                 diff = x_q.unsqueeze(1) - scene.means.unsqueeze(0)  # [M, K, 3]
-                diff_w = torch.einsum("mij,mkj->mki", J_a, diff)
-                loc = torch.einsum("mkj,kji->mki", diff_w, R) * inv_s.unsqueeze(0)
+                diff_w = torch.matmul(diff, J_a_T)  # [M, K, 3]
+                loc = torch.bmm(diff_w.permute(1, 0, 2), W).permute(1, 0, 2)
                 q = (loc * loc).sum(dim=-1)
                 g = torch.exp(-0.5 * torch.clamp(q, max=24.0)) * opac.unsqueeze(0)
                 g = g * (q < 14.0).to(g.dtype)
@@ -152,9 +178,10 @@ def train_gaussian_model(
     batch_rays: int = 1024,
     lr: float = 0.03,
     mode: str = "curved_aware",  # "straight", "curved_no_corr", "curved_aware"
-    num_steps: int = 56,
+    num_steps: int = 80,
     step_coeff: float = 0.045,
     seed: int = 42,
+    precomputed_cache: dict | None = None,
 ) -> tuple[GaussianScene, float]:
     """Train a 3D Gaussian model and return (trained_scene, elapsed_seconds)."""
     torch.manual_seed(seed)
@@ -174,23 +201,26 @@ def train_gaussian_model(
 
     t0 = time.perf_counter()
     if mode == "straight":
-        origins_all = torch.cat([generate_camera_rays(c)[0] for c in train_cams], dim=0)
-        dirs_all = torch.cat([generate_camera_rays(c)[1] for c in train_cams], dim=0)
+        cache = (
+            precomputed_cache
+            if precomputed_cache is not None
+            else _precompute_straight_rays(train_cams, num_steps=32)
+        )
+        use_corr = False
     else:
-        cache = _precompute_curved_rays(train_cams, mass, num_steps, step_coeff)
+        cache = (
+            precomputed_cache
+            if precomputed_cache is not None
+            else _precompute_curved_rays(train_cams, mass, num_steps, step_coeff)
+        )
+        use_corr = mode == "curved_aware"
 
-    use_corr = mode == "curved_aware"
-    for it in range(iters):
+    for _ in range(iters):
         idx = torch.randint(0, n_total_rays, (batch_rays,))
         target = gt_flat[idx]
-        if mode == "straight":
-            pred = render_gaussians_straight(
-                scene, origins_all[idx], dirs_all[idx], num_steps=32
-            )
-        else:
-            pred = _render_cached_gaussians(
-                scene, cache, idx, use_curvature_correction=use_corr
-            )
+        pred = _render_cached_gaussians(
+            scene, cache, idx, use_curvature_correction=use_corr
+        )
 
         loss = F.mse_loss(pred, target) + 0.15 * F.l1_loss(pred, target)
         # Mild opacity sparsity regularizer
@@ -205,12 +235,15 @@ def train_gaussian_model(
 
 def train_neural_field_baseline(
     dataset: dict,
-    iters: int = 260,
-    batch_rays: int = 1024,
+    iters: int = 450,
+    batch_rays: int = 512,
     lr: float = 4e-3,
-    num_steps: int = 56,
-    step_coeff: float = 0.045,
+    num_freqs: int = 8,
+    hidden_dim: int = 96,
+    num_steps: int = 72,
+    step_coeff: float = 0.065,
     seed: int = 42,
+    precomputed_cache: dict | None = None,
 ) -> tuple[FourierMLP, float]:
     """Train the Curved-Ray Neural Field baseline using cached geodesic points."""
     torch.manual_seed(seed)
@@ -219,11 +252,15 @@ def train_neural_field_baseline(
     gt_flat = dataset["train_imgs"].reshape(-1, 3)
     n_total_rays = gt_flat.shape[0]
 
-    field = FourierMLP(num_freqs=6, hidden_dim=64)
+    field = FourierMLP(num_freqs=num_freqs, hidden_dim=hidden_dim)
     opt = torch.optim.Adam(field.parameters(), lr=lr)
 
     t0 = time.perf_counter()
-    cache = _precompute_curved_rays(train_cams, mass, num_steps, step_coeff)
+    cache = (
+        precomputed_cache
+        if precomputed_cache is not None
+        else _precompute_curved_rays(train_cams, mass, num_steps, step_coeff)
+    )
     mid_pos = 0.5 * (cache["p0"] + cache["p1"])  # [S, N, 3]
     ds = torch.linalg.norm(cache["p1"] - cache["p0"], dim=-1)  # [S, N]
     mid_alive = cache["mid_alive"]

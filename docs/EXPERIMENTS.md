@@ -53,3 +53,25 @@ For 3D volumetric evaluation, ground-truth density $\sigma_{\text{gt}}$ is sampl
    - **3D Density MSE**: $\operatorname{MSE}(\hat{\sigma}, \sigma_{\text{gt}})$ on the $28^3$ grid
    - **3D Occupancy IoU**: Intersection-over-Union of $\{\sigma > 0.2\}$
 3. **Efficiency:** Wall-clock training time (s) and per-view inference time (ms).
+
+---
+
+## 5. Stage C Protocol: Dev/Test Separation & Fair Tuning
+
+To prevent overfitting hyperparameters to synthetic evaluation scenes, Stage C strictly separates **tuning** from **held-out testing**:
+
+- **Dev / Tuning Scene:** `warped_torus` (`36×36`, `10` train views, `M=0.5`, clean).
+  - **Gaussian Models (`GaussianScene`):** Tuned on `warped_torus` to `K=96` Gaussians, `batch_rays=256`, `iters=180`, `lr=0.035` (`38.62 dB PSNR`, `0.8917` 3D IoU in `45.3 s`).
+  - **Neural Field (`FourierMLP`):** Tuned on `warped_torus` to `num_freqs=8`, `hidden_dim=96`, `batch_rays=512`, `iters=450`, `lr=4e-3`, matching the CPU wall-clock budget (`31.5 s`, achieving `33.78 dB PSNR`, `0.8069` 3D IoU vs. `32.67 dB` untuned).
+  - **Ray Integrator:** Frozen at `num_steps=100` (`130` for strong curvature `M=0.85`), `step_coeff=0.065`, `h_max=1.4`, `r_escape=14.0`.
+- **Held-Out Test Geometries (Zero Tuning Performed):**
+  1. `thick_tilted_torus`: $25^\circ$ tilted double-ring torus + azimuthal modulation + polar halo knots.
+  2. `double_helix_spiral`: 3D twin helical filaments spiraling vertically ($y \in [-1.45, 1.45]$) + asymmetric knot.
+  3. `binary_spiral`: Two-arm spiral + polar knots.
+
+### Stage C Experimental Axes (`scripts/run_stage_c_benchmarks.py`)
+1. **Main Multi-Geometry Comparison:** 5 seeds (`0..4`) × 4 methods across all 3 held-out geometries (`64×64`, `10` train / `6` test views, `M=0.5`).
+2. **Image Resolution Scaling:** `36×36` (5 seeds), `64×64` (5 seeds), `128×128` (3 seeds) on `thick_tilted_torus`.
+3. **Training View Sparsity:** `6` (5 seeds), `10` (5 seeds), `20` (3 seeds), `40` (3 seeds) views on `double_helix_spiral` (`64×64`).
+4. **Curvature Strength:** Weak ($M=0.20$), Moderate ($M=0.50$), Strong ($M=0.85$) on `thick_tilted_torus` (`64×64`).
+5. **Observation Noise Robustness:** Clean ($\sigma=0.0$), Moderate ($\sigma=0.02$), Higher ($\sigma=0.05$) Gaussian RGB noise on `thick_tilted_torus` training views (`64×64`; test views kept clean).

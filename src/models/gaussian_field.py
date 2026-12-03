@@ -145,16 +145,21 @@ def _analytic_segment_gaussian_integral(
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Analytic 1D integral of K 3D Gaussians along straight segments p0 -> p1.
 
+    Uses BLAS-accelerated whitening W = R * inv_s via [B, 3] @ [3, 3K] sgemm.
     p0, p1: [B, 3]
     Returns: (tau [B], weighted_rgb [B, 3])
     """
+    B = p0.shape[0]
+    K = means.shape[0]
     d = p1 - p0  # [B, 3]
     ds = torch.linalg.norm(d, dim=-1, keepdim=True) + 1e-8  # [B, 1]
-    u = p0.unsqueeze(1) - means.unsqueeze(0)  # [B, K, 3]
 
-    # Transform to whitened Gaussian local coordinates
-    u_loc = torch.einsum("bkj,kji->bki", u, R) * inv_s.unsqueeze(0)  # [B, K, 3]
-    d_loc = torch.einsum("bj,kji->bki", d, R) * inv_s.unsqueeze(0)   # [B, K, 3]
+    W = R * inv_s.unsqueeze(1)  # [K, 3, 3]
+    W_flat = W.permute(1, 0, 2).reshape(3, 3 * K)  # [3, 3K]
+    mu_loc = torch.bmm(means.unsqueeze(1), W).squeeze(1)  # [K, 3]
+
+    u_loc = torch.matmul(p0, W_flat).reshape(B, K, 3) - mu_loc.unsqueeze(0)  # [B, K, 3]
+    d_loc = torch.matmul(d, W_flat).reshape(B, K, 3)  # [B, K, 3]
 
     a = (d_loc * d_loc).sum(dim=-1) + 1e-8  # [B, K]
     b = (u_loc * d_loc).sum(dim=-1)         # [B, K]
@@ -203,11 +208,6 @@ def _curvature_aware_segment_eval(
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Curvature-aware 2-point Gauss-Legendre integration along the osculating
     quadratic geodesic arc + local ray-transfer Jacobian (tidal shear) correction.
-
-    Along a curved step p0 -> p1 with parameter step h and local acceleration a_mid:
-      x(t) = (1-t)*p0 + t*p1 - 0.5 * t * (1-t) * h^2 * a_mid,   t in [0, 1]
-    And the local ray-transfer Jacobian J_t = I + 0.5 * (t*h)^2 * (da/dx) warps
-    the local offset (x(t) - mu_k) into the ray-bundle's sheared frame.
     """
     p_mid_lin = 0.5 * (p0 + p1)
     acc_mid, tidal_J = compute_local_ray_transfer(p_mid_lin, v0, h, rs)
@@ -216,28 +216,26 @@ def _curvature_aware_segment_eval(
     ds = torch.linalg.norm(d, dim=-1) + 1e-8  # [B]
     h2 = (h * h).unsqueeze(-1)  # [B, 1]
 
-    # 2-point Gauss-Legendre nodes on [0, 1]: t = 0.5 +/- 1/(2*sqrt(3))
     inv_2sqrt3 = 0.5 / math.sqrt(3.0)
     t1 = 0.5 - inv_2sqrt3
     t2 = 0.5 + inv_2sqrt3
-    # Quadratic Hermite-osculating arc sag: -0.5 * t * (1-t) * h^2 * acc
-    sag_coeff = 0.5 * t1 * (1.0 - t1)  # same for t1 and t2 (= 1/12)
+    sag_coeff = 0.5 * t1 * (1.0 - t1)
     x1 = p0 + t1 * d - sag_coeff * h2 * acc_mid
     x2 = p0 + t2 * d - sag_coeff * h2 * acc_mid
 
-    # Apply local ray-transfer Jacobian correction to Gaussian offsets
-    # and weight density by |det(J)|^(-1/2) clamped for numerical stability near horizon
     det_J = torch.linalg.det(tidal_J)
     jac_weight = torch.clamp(torch.abs(det_J), 0.25, 4.0).pow(-0.5)  # [B]
+
+    W = R * inv_s.unsqueeze(1)  # [K, 3, 3]
+    J_T = tidal_J.transpose(-1, -2)  # [B, 3, 3]
 
     tau_tot = torch.zeros_like(ds)
     rgb_num = torch.zeros((p0.shape[0], 3), dtype=p0.dtype, device=p0.device)
 
     for x_q in (x1, x2):
         diff = x_q.unsqueeze(1) - means.unsqueeze(0)  # [B, K, 3]
-        # Transform offset by local tidal Jacobian J: diff_warped = J @ diff
-        diff_warped = torch.einsum("bij,bkj->bki", tidal_J, diff)
-        local = torch.einsum("bkj,kji->bki", diff_warped, R) * inv_s.unsqueeze(0)
+        diff_warped = torch.matmul(diff, J_T)  # [B, K, 3]
+        local = torch.bmm(diff_warped.permute(1, 0, 2), W).permute(1, 0, 2)
         q = (local * local).sum(dim=-1)  # [B, K]
         g = torch.exp(-0.5 * torch.clamp(q, max=32.0)) * opac.unsqueeze(0)
         g = g * (q < 16.0).to(g.dtype)
@@ -256,23 +254,26 @@ def render_gaussians_straight(
     num_steps: int = 32,
     t_max: float = 22.0,
 ) -> torch.Tensor:
-    """Baseline 1: Straight-ray 3D Gaussian volumetric rendering (no gravity)."""
+    """Baseline 1: Vectorized straight-ray 3D Gaussian volumetric rendering (no gravity)."""
     ts = torch.linspace(0.0, t_max, num_steps + 1, dtype=origins.dtype, device=origins.device)
     pts = origins.unsqueeze(0) + ts.view(-1, 1, 1) * dirs.unsqueeze(0)  # [S+1, N, 3]
+    p0 = pts[:-1]
+    p1 = pts[1:]
+    r_mid = torch.linalg.norm(0.5 * (p0 + p1), dim=-1)
+    active = r_mid < 10.5
+
     R, inv_s = scene.precision_factors()
     opac, cols = scene.opacities, scene.colors
 
-    taus = []
-    rgbs = []
-    for s in range(num_steps):
-        tau_s, rgb_s = _analytic_segment_gaussian_integral(
-            pts[s], pts[s + 1], scene.means, R, inv_s, opac, cols
+    tau = torch.zeros((num_steps, origins.shape[0]), dtype=origins.dtype, device=origins.device)
+    rgb = torch.zeros((num_steps, origins.shape[0], 3), dtype=origins.dtype, device=origins.device)
+    if torch.any(active):
+        t_act, c_act = _analytic_segment_gaussian_integral(
+            p0[active], p1[active], scene.means, R, inv_s, opac, cols
         )
-        taus.append(tau_s)
-        rgbs.append(rgb_s)
+        tau[active] = t_act
+        rgb[active] = c_act
 
-    tau = torch.stack(taus, dim=0)  # [S, N]
-    rgb = torch.stack(rgbs, dim=0)  # [S, N, 3]
     alpha = 1.0 - torch.exp(-tau)
     ones = torch.ones((1, alpha.shape[1]), dtype=alpha.dtype, device=alpha.device)
     trans = torch.cumprod(torch.cat([ones, 1.0 - alpha[:-1] + 1e-8], dim=0), dim=0)
