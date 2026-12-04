@@ -166,6 +166,8 @@ sing2/
 
 ---
 
-## 9. Citation
+## 9. Citation & License
 
 If you build on this code or audit methodology, please refer to [CITATION.cff](CITATION.cff).
+
+The original source code and documentation in this repository are released under the [MIT License](LICENSE) (`Copyright (c) 2026 Khushi Kothadia`). External dependencies listed in [requirements.txt](requirements.txt) remain under their own respective licenses.
