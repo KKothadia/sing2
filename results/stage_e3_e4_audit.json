@@ -1,0 +1,72 @@
+{
+  "e3_convergence": {
+    "tolerance": {
+      "rtol_1e-04": {
+        "psnr_vs_1e-8": 71.883,
+        "ssim_vs_1e-8": 0.978973
+      },
+      "rtol_1e-06": {
+        "psnr_vs_1e-8": 72.128,
+        "ssim_vs_1e-8": 0.978973
+      }
+    },
+    "supersampling": {
+      "1x1": {
+        "psnr_vs_7x7": 32.819,
+        "ssim_vs_7x7": 0.966012,
+        "gen_sec": 0.57
+      },
+      "3x3": {
+        "psnr_vs_7x7": 42.198,
+        "ssim_vs_7x7": 0.979443,
+        "gen_sec": 1.33
+      },
+      "5x5": {
+        "psnr_vs_7x7": 47.687,
+        "ssim_vs_7x7": 0.98008,
+        "gen_sec": 2.9
+      },
+      "7x7_gen_sec": 5.38
+    }
+  },
+  "e4_sachs_audit": {
+    "precompute_sec": {
+      "central_1x1": 1.033,
+      "variational_sachs": 5.121,
+      "subray_3x3": 3.92,
+      "subray_5x5": 8.902
+    },
+    "bound_sensitivity": {
+      "max_r_0.5": {
+        "clip_fraction": 0.16307,
+        "psnr": 31.2513,
+        "ssim": 0.96068,
+        "iou_3d": 0.8665
+      },
+      "max_r_1.0": {
+        "clip_fraction": 0.05574,
+        "psnr": 30.8608,
+        "ssim": 0.95893,
+        "iou_3d": 0.8851
+      },
+      "max_r_1.5": {
+        "clip_fraction": 0.03433,
+        "psnr": 31.0662,
+        "ssim": 0.96127,
+        "iou_3d": 0.8782
+      },
+      "max_r_3.0": {
+        "clip_fraction": 0.01569,
+        "psnr": 31.602,
+        "ssim": 0.96394,
+        "iou_3d": 0.8819
+      },
+      "max_r_50.0": {
+        "clip_fraction": 0.0,
+        "psnr": 32.679,
+        "ssim": 0.96637,
+        "iou_3d": 0.8964
+      }
+    }
+  }
+}

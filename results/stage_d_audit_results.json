@@ -1,0 +1,2960 @@
+{
+  "task2_independent_gt": {
+    "forward_discrepancy": {
+      "rk4_vs_dopri5_point_psnr": 31.716,
+      "rk4_vs_dopri5_point_ssim": 0.9654,
+      "rk4_vs_dopri5_3x3ss_psnr": 28.726,
+      "rk4_vs_dopri5_redshift_psnr": 18.813
+    },
+    "reconstructions": {
+      "dopri5_point": {
+        "per_seed": {
+          "uncorrected_erf": [
+            {
+              "psnr": 36.2765,
+              "ssim": 0.98102,
+              "density_mse_3d": 0.000451,
+              "iou_3d": 0.9385,
+              "train_sec": 86.06,
+              "seed": 0
+            },
+            {
+              "psnr": 37.186,
+              "ssim": 0.98053,
+              "density_mse_3d": 0.000383,
+              "iou_3d": 0.9336,
+              "train_sec": 73.44,
+              "seed": 1
+            },
+            {
+              "psnr": 35.7535,
+              "ssim": 0.98129,
+              "density_mse_3d": 0.000538,
+              "iou_3d": 0.9284,
+              "train_sec": 53.93,
+              "seed": 2
+            },
+            {
+              "psnr": 36.6698,
+              "ssim": 0.98257,
+              "density_mse_3d": 0.000495,
+              "iou_3d": 0.9391,
+              "train_sec": 55.52,
+              "seed": 3
+            },
+            {
+              "psnr": 36.8308,
+              "ssim": 0.98228,
+              "density_mse_3d": 0.000454,
+              "iou_3d": 0.9288,
+              "train_sec": 53.95,
+              "seed": 4
+            }
+          ],
+          "stage_c_full": [
+            {
+              "psnr": 35.9269,
+              "ssim": 0.98046,
+              "density_mse_3d": 0.000445,
+              "iou_3d": 0.9331,
+              "train_sec": 56.36,
+              "seed": 0
+            },
+            {
+              "psnr": 37.0107,
+              "ssim": 0.9806,
+              "density_mse_3d": 0.000457,
+              "iou_3d": 0.9395,
+              "train_sec": 56.02,
+              "seed": 1
+            },
+            {
+              "psnr": 35.9915,
+              "ssim": 0.98132,
+              "density_mse_3d": 0.000526,
+              "iou_3d": 0.9291,
+              "train_sec": 55.9,
+              "seed": 2
+            },
+            {
+              "psnr": 36.5928,
+              "ssim": 0.98242,
+              "density_mse_3d": 0.000457,
+              "iou_3d": 0.9389,
+              "train_sec": 57.38,
+              "seed": 3
+            },
+            {
+              "psnr": 35.744,
+              "ssim": 0.98155,
+              "density_mse_3d": 0.000475,
+              "iou_3d": 0.9283,
+              "train_sec": 56.16,
+              "seed": 4
+            }
+          ],
+          "sachs_ewa_jacobi": [
+            {
+              "psnr": 29.2748,
+              "ssim": 0.94852,
+              "density_mse_3d": 0.00131,
+              "iou_3d": 0.8612,
+              "train_sec": 127.17,
+              "seed": 0
+            },
+            {
+              "psnr": 29.7456,
+              "ssim": 0.95133,
+              "density_mse_3d": 0.001214,
+              "iou_3d": 0.8757,
+              "train_sec": 126.0,
+              "seed": 1
+            },
+            {
+              "psnr": 29.282,
+              "ssim": 0.94866,
+              "density_mse_3d": 0.001427,
+              "iou_3d": 0.8676,
+              "train_sec": 126.1,
+              "seed": 2
+            },
+            {
+              "psnr": 29.5785,
+              "ssim": 0.95131,
+              "density_mse_3d": 0.001481,
+              "iou_3d": 0.8758,
+              "train_sec": 130.13,
+              "seed": 3
+            },
+            {
+              "psnr": 29.1804,
+              "ssim": 0.94974,
+              "density_mse_3d": 0.001487,
+              "iou_3d": 0.8638,
+              "train_sec": 128.84,
+              "seed": 4
+            }
+          ]
+        },
+        "summary": {
+          "uncorrected_erf": {
+            "psnr": {
+              "mean": 36.54332,
+              "std": 0.54925,
+              "ci95_half": 0.68187
+            },
+            "ssim": {
+              "mean": 0.98154,
+              "std": 0.00086,
+              "ci95_half": 0.00107
+            },
+            "density_mse_3d": {
+              "mean": 0.00046,
+              "std": 6e-05,
+              "ci95_half": 7e-05
+            },
+            "iou_3d": {
+              "mean": 0.93368,
+              "std": 0.00511,
+              "ci95_half": 0.00634
+            },
+            "train_sec": {
+              "mean": 64.58,
+              "std": 14.56359,
+              "ci95_half": 18.08019
+            }
+          },
+          "stage_c_full": {
+            "psnr": {
+              "mean": 36.25318,
+              "std": 0.52995,
+              "ci95_half": 0.65791
+            },
+            "psnr_paired_diff": {
+              "mean": -0.29014,
+              "std": 0.4939,
+              "ci95_half": 0.61316,
+              "t_stat": -1.314,
+              "significant_95": false
+            },
+            "ssim": {
+              "mean": 0.98127,
+              "std": 0.00079,
+              "ci95_half": 0.00098
+            },
+            "ssim_paired_diff": {
+              "mean": -0.00027,
+              "std": 0.00036,
+              "ci95_half": 0.00045,
+              "t_stat": -1.669,
+              "significant_95": false
+            },
+            "density_mse_3d": {
+              "mean": 0.00047,
+              "std": 3e-05,
+              "ci95_half": 4e-05
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": 1e-05,
+              "std": 4e-05,
+              "ci95_half": 5e-05,
+              "t_stat": 0.41,
+              "significant_95": false
+            },
+            "iou_3d": {
+              "mean": 0.93378,
+              "std": 0.00528,
+              "ci95_half": 0.00655
+            },
+            "iou_3d_paired_diff": {
+              "mean": 0.0001,
+              "std": 0.00402,
+              "ci95_half": 0.00499,
+              "t_stat": 0.056,
+              "significant_95": false
+            },
+            "train_sec": {
+              "mean": 56.364,
+              "std": 0.59319,
+              "ci95_half": 0.73643
+            },
+            "train_sec_paired_diff": {
+              "mean": -8.216,
+              "std": 14.66508,
+              "ci95_half": 18.20618,
+              "t_stat": -1.253,
+              "significant_95": false
+            }
+          },
+          "sachs_ewa_jacobi": {
+            "psnr": {
+              "mean": 29.41226,
+              "std": 0.23894,
+              "ci95_half": 0.29664
+            },
+            "psnr_paired_diff": {
+              "mean": -7.13106,
+              "std": 0.45242,
+              "ci95_half": 0.56166,
+              "t_stat": -35.245,
+              "significant_95": true
+            },
+            "ssim": {
+              "mean": 0.94991,
+              "std": 0.00137,
+              "ci95_half": 0.0017
+            },
+            "ssim_paired_diff": {
+              "mean": -0.03163,
+              "std": 0.00147,
+              "ci95_half": 0.00182,
+              "t_stat": -48.154,
+              "significant_95": true
+            },
+            "density_mse_3d": {
+              "mean": 0.00138,
+              "std": 0.00012,
+              "ci95_half": 0.00015
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": 0.00092,
+              "std": 9e-05,
+              "ci95_half": 0.00011,
+              "t_stat": 23.853,
+              "significant_95": true
+            },
+            "iou_3d": {
+              "mean": 0.86882,
+              "std": 0.00672,
+              "ci95_half": 0.00835
+            },
+            "iou_3d_paired_diff": {
+              "mean": -0.06486,
+              "std": 0.00745,
+              "ci95_half": 0.00925,
+              "t_stat": -19.462,
+              "significant_95": true
+            },
+            "train_sec": {
+              "mean": 127.648,
+              "std": 1.79735,
+              "ci95_half": 2.23135
+            },
+            "train_sec_paired_diff": {
+              "mean": 63.068,
+              "std": 15.39802,
+              "ci95_half": 19.1161,
+              "t_stat": 9.159,
+              "significant_95": true
+            }
+          }
+        }
+      },
+      "dopri5_3x3ss": {
+        "per_seed": {
+          "uncorrected_erf": [
+            {
+              "psnr": 29.8833,
+              "ssim": 0.95843,
+              "density_mse_3d": 0.001455,
+              "iou_3d": 0.817,
+              "train_sec": 54.89,
+              "seed": 0
+            },
+            {
+              "psnr": 29.8448,
+              "ssim": 0.95937,
+              "density_mse_3d": 0.001356,
+              "iou_3d": 0.8282,
+              "train_sec": 53.71,
+              "seed": 1
+            },
+            {
+              "psnr": 29.924,
+              "ssim": 0.96141,
+              "density_mse_3d": 0.001802,
+              "iou_3d": 0.8039,
+              "train_sec": 54.93,
+              "seed": 2
+            },
+            {
+              "psnr": 30.9106,
+              "ssim": 0.96561,
+              "density_mse_3d": 0.00169,
+              "iou_3d": 0.7984,
+              "train_sec": 53.75,
+              "seed": 3
+            },
+            {
+              "psnr": 30.8107,
+              "ssim": 0.96589,
+              "density_mse_3d": 0.001696,
+              "iou_3d": 0.8047,
+              "train_sec": 53.78,
+              "seed": 4
+            }
+          ],
+          "stage_c_full": [
+            {
+              "psnr": 29.9618,
+              "ssim": 0.95989,
+              "density_mse_3d": 0.001464,
+              "iou_3d": 0.8162,
+              "train_sec": 55.56,
+              "seed": 0
+            },
+            {
+              "psnr": 30.042,
+              "ssim": 0.96069,
+              "density_mse_3d": 0.001444,
+              "iou_3d": 0.8201,
+              "train_sec": 57.15,
+              "seed": 1
+            },
+            {
+              "psnr": 29.9579,
+              "ssim": 0.96198,
+              "density_mse_3d": 0.00186,
+              "iou_3d": 0.7881,
+              "train_sec": 55.31,
+              "seed": 2
+            },
+            {
+              "psnr": 30.7126,
+              "ssim": 0.96511,
+              "density_mse_3d": 0.001814,
+              "iou_3d": 0.7929,
+              "train_sec": 56.0,
+              "seed": 3
+            },
+            {
+              "psnr": 30.9309,
+              "ssim": 0.96624,
+              "density_mse_3d": 0.001643,
+              "iou_3d": 0.8061,
+              "train_sec": 55.15,
+              "seed": 4
+            }
+          ],
+          "sachs_ewa_jacobi": [
+            {
+              "psnr": 33.1255,
+              "ssim": 0.97542,
+              "density_mse_3d": 0.00121,
+              "iou_3d": 0.8796,
+              "train_sec": 126.17,
+              "seed": 0
+            },
+            {
+              "psnr": 33.1523,
+              "ssim": 0.9757,
+              "density_mse_3d": 0.001261,
+              "iou_3d": 0.884,
+              "train_sec": 127.67,
+              "seed": 1
+            },
+            {
+              "psnr": 33.5375,
+              "ssim": 0.9774,
+              "density_mse_3d": 0.001624,
+              "iou_3d": 0.8744,
+              "train_sec": 129.0,
+              "seed": 2
+            },
+            {
+              "psnr": 33.5051,
+              "ssim": 0.97772,
+              "density_mse_3d": 0.001379,
+              "iou_3d": 0.8836,
+              "train_sec": 131.33,
+              "seed": 3
+            },
+            {
+              "psnr": 33.6338,
+              "ssim": 0.97882,
+              "density_mse_3d": 0.001461,
+              "iou_3d": 0.8767,
+              "train_sec": 130.82,
+              "seed": 4
+            }
+          ]
+        },
+        "summary": {
+          "uncorrected_erf": {
+            "psnr": {
+              "mean": 30.27468,
+              "std": 0.53681,
+              "ci95_half": 0.66643
+            },
+            "ssim": {
+              "mean": 0.96214,
+              "std": 0.00347,
+              "ci95_half": 0.0043
+            },
+            "density_mse_3d": {
+              "mean": 0.0016,
+              "std": 0.00019,
+              "ci95_half": 0.00023
+            },
+            "iou_3d": {
+              "mean": 0.81044,
+              "std": 0.01203,
+              "ci95_half": 0.01494
+            },
+            "train_sec": {
+              "mean": 54.212,
+              "std": 0.63782,
+              "ci95_half": 0.79184
+            }
+          },
+          "stage_c_full": {
+            "psnr": {
+              "mean": 30.32104,
+              "std": 0.46477,
+              "ci95_half": 0.57699
+            },
+            "psnr_paired_diff": {
+              "mean": 0.04636,
+              "std": 0.14925,
+              "ci95_half": 0.18529,
+              "t_stat": 0.695,
+              "significant_95": false
+            },
+            "ssim": {
+              "mean": 0.96278,
+              "std": 0.00277,
+              "ci95_half": 0.00344
+            },
+            "ssim_paired_diff": {
+              "mean": 0.00064,
+              "std": 0.00079,
+              "ci95_half": 0.00099,
+              "t_stat": 1.802,
+              "significant_95": false
+            },
+            "density_mse_3d": {
+              "mean": 0.00164,
+              "std": 0.00019,
+              "ci95_half": 0.00024
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": 5e-05,
+              "std": 7e-05,
+              "ci95_half": 9e-05,
+              "t_stat": 1.46,
+              "significant_95": false
+            },
+            "iou_3d": {
+              "mean": 0.80468,
+              "std": 0.01402,
+              "ci95_half": 0.0174
+            },
+            "iou_3d_paired_diff": {
+              "mean": -0.00576,
+              "std": 0.00675,
+              "ci95_half": 0.00838,
+              "t_stat": -1.908,
+              "significant_95": false
+            },
+            "train_sec": {
+              "mean": 55.834,
+              "std": 0.80264,
+              "ci95_half": 0.99645
+            },
+            "train_sec_paired_diff": {
+              "mean": 1.622,
+              "std": 1.24618,
+              "ci95_half": 1.54709,
+              "t_stat": 2.91,
+              "significant_95": true
+            }
+          },
+          "sachs_ewa_jacobi": {
+            "psnr": {
+              "mean": 33.39084,
+              "std": 0.235,
+              "ci95_half": 0.29174
+            },
+            "psnr_paired_diff": {
+              "mean": 3.11616,
+              "std": 0.40554,
+              "ci95_half": 0.50347,
+              "t_stat": 17.182,
+              "significant_95": true
+            },
+            "ssim": {
+              "mean": 0.97701,
+              "std": 0.00143,
+              "ci95_half": 0.00177
+            },
+            "ssim_paired_diff": {
+              "mean": 0.01487,
+              "std": 0.00219,
+              "ci95_half": 0.00272,
+              "t_stat": 15.152,
+              "significant_95": true
+            },
+            "density_mse_3d": {
+              "mean": 0.00139,
+              "std": 0.00017,
+              "ci95_half": 0.0002
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": -0.00021,
+              "std": 8e-05,
+              "ci95_half": 0.0001,
+              "t_stat": -5.873,
+              "significant_95": true
+            },
+            "iou_3d": {
+              "mean": 0.87966,
+              "std": 0.00421,
+              "ci95_half": 0.00522
+            },
+            "iou_3d_paired_diff": {
+              "mean": 0.06922,
+              "std": 0.01105,
+              "ci95_half": 0.01372,
+              "t_stat": 14.004,
+              "significant_95": true
+            },
+            "train_sec": {
+              "mean": 128.998,
+              "std": 2.15169,
+              "ci95_half": 2.67125
+            },
+            "train_sec_paired_diff": {
+              "mean": 74.786,
+              "std": 2.56778,
+              "ci95_half": 3.18781,
+              "t_stat": 65.125,
+              "significant_95": true
+            }
+          }
+        }
+      },
+      "dopri5_redshift": {
+        "per_seed": {
+          "uncorrected_erf": [
+            {
+              "psnr": 38.8704,
+              "ssim": 0.97923,
+              "density_mse_3d": 0.001256,
+              "iou_3d": 0.9161,
+              "train_sec": 54.58,
+              "seed": 0
+            },
+            {
+              "psnr": 39.9338,
+              "ssim": 0.9797,
+              "density_mse_3d": 0.000676,
+              "iou_3d": 0.9297,
+              "train_sec": 55.25,
+              "seed": 1
+            },
+            {
+              "psnr": 39.0579,
+              "ssim": 0.98053,
+              "density_mse_3d": 0.001207,
+              "iou_3d": 0.9079,
+              "train_sec": 58.88,
+              "seed": 2
+            },
+            {
+              "psnr": 39.7347,
+              "ssim": 0.98097,
+              "density_mse_3d": 0.000746,
+              "iou_3d": 0.9207,
+              "train_sec": 64.35,
+              "seed": 3
+            },
+            {
+              "psnr": 39.8198,
+              "ssim": 0.98083,
+              "density_mse_3d": 0.00101,
+              "iou_3d": 0.9289,
+              "train_sec": 55.0,
+              "seed": 4
+            }
+          ],
+          "stage_c_full": [
+            {
+              "psnr": 38.4829,
+              "ssim": 0.97894,
+              "density_mse_3d": 0.001318,
+              "iou_3d": 0.9116,
+              "train_sec": 56.28,
+              "seed": 0
+            },
+            {
+              "psnr": 39.5673,
+              "ssim": 0.97928,
+              "density_mse_3d": 0.000725,
+              "iou_3d": 0.9234,
+              "train_sec": 58.46,
+              "seed": 1
+            },
+            {
+              "psnr": 38.7586,
+              "ssim": 0.98007,
+              "density_mse_3d": 0.001121,
+              "iou_3d": 0.9244,
+              "train_sec": 56.92,
+              "seed": 2
+            },
+            {
+              "psnr": 40.0084,
+              "ssim": 0.98114,
+              "density_mse_3d": 0.000726,
+              "iou_3d": 0.9274,
+              "train_sec": 56.6,
+              "seed": 3
+            },
+            {
+              "psnr": 38.6748,
+              "ssim": 0.97957,
+              "density_mse_3d": 0.001104,
+              "iou_3d": 0.9143,
+              "train_sec": 57.08,
+              "seed": 4
+            }
+          ],
+          "sachs_ewa_jacobi": [
+            {
+              "psnr": 32.5332,
+              "ssim": 0.94862,
+              "density_mse_3d": 0.001963,
+              "iou_3d": 0.8504,
+              "train_sec": 127.93,
+              "seed": 0
+            },
+            {
+              "psnr": 32.8501,
+              "ssim": 0.94943,
+              "density_mse_3d": 0.001536,
+              "iou_3d": 0.8622,
+              "train_sec": 130.84,
+              "seed": 1
+            },
+            {
+              "psnr": 32.7937,
+              "ssim": 0.95091,
+              "density_mse_3d": 0.001851,
+              "iou_3d": 0.8511,
+              "train_sec": 129.92,
+              "seed": 2
+            },
+            {
+              "psnr": 32.877,
+              "ssim": 0.95081,
+              "density_mse_3d": 0.001279,
+              "iou_3d": 0.8552,
+              "train_sec": 128.75,
+              "seed": 3
+            },
+            {
+              "psnr": 32.7102,
+              "ssim": 0.95004,
+              "density_mse_3d": 0.001723,
+              "iou_3d": 0.8553,
+              "train_sec": 130.07,
+              "seed": 4
+            }
+          ]
+        },
+        "summary": {
+          "uncorrected_erf": {
+            "psnr": {
+              "mean": 39.48332,
+              "std": 0.48373,
+              "ci95_half": 0.60054
+            },
+            "ssim": {
+              "mean": 0.98025,
+              "std": 0.00075,
+              "ci95_half": 0.00094
+            },
+            "density_mse_3d": {
+              "mean": 0.00098,
+              "std": 0.00026,
+              "ci95_half": 0.00033
+            },
+            "iou_3d": {
+              "mean": 0.92066,
+              "std": 0.00913,
+              "ci95_half": 0.01133
+            },
+            "train_sec": {
+              "mean": 57.612,
+              "std": 4.14135,
+              "ci95_half": 5.14134
+            }
+          },
+          "stage_c_full": {
+            "psnr": {
+              "mean": 39.0984,
+              "std": 0.65607,
+              "ci95_half": 0.81449
+            },
+            "psnr_paired_diff": {
+              "mean": -0.38492,
+              "std": 0.50477,
+              "ci95_half": 0.62666,
+              "t_stat": -1.705,
+              "significant_95": false
+            },
+            "ssim": {
+              "mean": 0.9798,
+              "std": 0.00086,
+              "ci95_half": 0.00106
+            },
+            "ssim_paired_diff": {
+              "mean": -0.00045,
+              "std": 0.00052,
+              "ci95_half": 0.00064,
+              "t_stat": -1.957,
+              "significant_95": false
+            },
+            "density_mse_3d": {
+              "mean": 0.001,
+              "std": 0.00026,
+              "ci95_half": 0.00033
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": 2e-05,
+              "std": 7e-05,
+              "ci95_half": 9e-05,
+              "t_stat": 0.612,
+              "significant_95": false
+            },
+            "iou_3d": {
+              "mean": 0.92022,
+              "std": 0.00686,
+              "ci95_half": 0.00852
+            },
+            "iou_3d_paired_diff": {
+              "mean": -0.00044,
+              "std": 0.01214,
+              "ci95_half": 0.01507,
+              "t_stat": -0.081,
+              "significant_95": false
+            },
+            "train_sec": {
+              "mean": 57.068,
+              "std": 0.83661,
+              "ci95_half": 1.03862
+            },
+            "train_sec_paired_diff": {
+              "mean": -0.544,
+              "std": 4.4706,
+              "ci95_half": 5.55009,
+              "t_stat": -0.272,
+              "significant_95": false
+            }
+          },
+          "sachs_ewa_jacobi": {
+            "psnr": {
+              "mean": 32.75284,
+              "std": 0.13839,
+              "ci95_half": 0.1718
+            },
+            "psnr_paired_diff": {
+              "mean": -6.73048,
+              "std": 0.40521,
+              "ci95_half": 0.50305,
+              "t_stat": -37.141,
+              "significant_95": true
+            },
+            "ssim": {
+              "mean": 0.94996,
+              "std": 0.00096,
+              "ci95_half": 0.0012
+            },
+            "ssim_paired_diff": {
+              "mean": -0.03029,
+              "std": 0.00045,
+              "ci95_half": 0.00056,
+              "t_stat": -149.72,
+              "significant_95": true
+            },
+            "density_mse_3d": {
+              "mean": 0.00167,
+              "std": 0.00027,
+              "ci95_half": 0.00034
+            },
+            "density_mse_3d_paired_diff": {
+              "mean": 0.00069,
+              "std": 0.00012,
+              "ci95_half": 0.00015,
+              "t_stat": 13.011,
+              "significant_95": true
+            },
+            "iou_3d": {
+              "mean": 0.85484,
+              "std": 0.0047,
+              "ci95_half": 0.00583
+            },
+            "iou_3d_paired_diff": {
+              "mean": -0.06582,
+              "std": 0.00602,
+              "ci95_half": 0.00747,
+              "t_stat": -24.459,
+              "significant_95": true
+            },
+            "train_sec": {
+              "mean": 129.502,
+              "std": 1.15372,
+              "ci95_half": 1.4323
+            },
+            "train_sec_paired_diff": {
+              "mean": 71.89,
+              "std": 4.54853,
+              "ci95_half": 5.64684,
+              "t_stat": 35.341,
+              "significant_95": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "task3_isolation": {
+    "strong_M0.85_step0.065": {
+      "per_seed": {
+        "uncorrected_erf": [
+          {
+            "psnr": 32.0598,
+            "ssim": 0.96893,
+            "density_mse_3d": 0.0006,
+            "iou_3d": 0.9072,
+            "train_sec": 55.41,
+            "seed": 0
+          },
+          {
+            "psnr": 32.3001,
+            "ssim": 0.96824,
+            "density_mse_3d": 0.00053,
+            "iou_3d": 0.9235,
+            "train_sec": 54.58,
+            "seed": 1
+          },
+          {
+            "psnr": 31.4384,
+            "ssim": 0.97067,
+            "density_mse_3d": 0.000794,
+            "iou_3d": 0.9054,
+            "train_sec": 59.41,
+            "seed": 2
+          },
+          {
+            "psnr": 31.9482,
+            "ssim": 0.97384,
+            "density_mse_3d": 0.000649,
+            "iou_3d": 0.9074,
+            "train_sec": 59.33,
+            "seed": 3
+          },
+          {
+            "psnr": 31.7995,
+            "ssim": 0.97173,
+            "density_mse_3d": 0.000638,
+            "iou_3d": 0.9044,
+            "train_sec": 54.0,
+            "seed": 4
+          }
+        ],
+        "uncorrected_gl2": [
+          {
+            "psnr": 31.9583,
+            "ssim": 0.96883,
+            "density_mse_3d": 0.00059,
+            "iou_3d": 0.9142,
+            "train_sec": 50.7,
+            "seed": 0
+          },
+          {
+            "psnr": 32.1437,
+            "ssim": 0.96786,
+            "density_mse_3d": 0.000527,
+            "iou_3d": 0.9273,
+            "train_sec": 51.21,
+            "seed": 1
+          },
+          {
+            "psnr": 31.6379,
+            "ssim": 0.97149,
+            "density_mse_3d": 0.000756,
+            "iou_3d": 0.9039,
+            "train_sec": 51.82,
+            "seed": 2
+          },
+          {
+            "psnr": 31.8627,
+            "ssim": 0.97335,
+            "density_mse_3d": 0.000672,
+            "iou_3d": 0.9002,
+            "train_sec": 51.08,
+            "seed": 3
+          },
+          {
+            "psnr": 31.9495,
+            "ssim": 0.97212,
+            "density_mse_3d": 0.000586,
+            "iou_3d": 0.909,
+            "train_sec": 51.64,
+            "seed": 4
+          }
+        ],
+        "osculating_gl2": [
+          {
+            "psnr": 31.8769,
+            "ssim": 0.96848,
+            "density_mse_3d": 0.000631,
+            "iou_3d": 0.9027,
+            "train_sec": 51.16,
+            "seed": 0
+          },
+          {
+            "psnr": 32.0257,
+            "ssim": 0.96771,
+            "density_mse_3d": 0.000563,
+            "iou_3d": 0.9289,
+            "train_sec": 51.66,
+            "seed": 1
+          },
+          {
+            "psnr": 31.5019,
+            "ssim": 0.97097,
+            "density_mse_3d": 0.000742,
+            "iou_3d": 0.9039,
+            "train_sec": 51.74,
+            "seed": 2
+          },
+          {
+            "psnr": 32.0276,
+            "ssim": 0.97375,
+            "density_mse_3d": 0.000627,
+            "iou_3d": 0.9043,
+            "train_sec": 51.0,
+            "seed": 3
+          },
+          {
+            "psnr": 32.0636,
+            "ssim": 0.97271,
+            "density_mse_3d": 0.000562,
+            "iou_3d": 0.9162,
+            "train_sec": 51.09,
+            "seed": 4
+          }
+        ],
+        "osculating_gl3": [
+          {
+            "psnr": 31.8961,
+            "ssim": 0.96853,
+            "density_mse_3d": 0.000623,
+            "iou_3d": 0.9064,
+            "train_sec": 75.94,
+            "seed": 0
+          },
+          {
+            "psnr": 32.173,
+            "ssim": 0.96797,
+            "density_mse_3d": 0.000532,
+            "iou_3d": 0.9336,
+            "train_sec": 74.47,
+            "seed": 1
+          },
+          {
+            "psnr": 31.5351,
+            "ssim": 0.97087,
+            "density_mse_3d": 0.000765,
+            "iou_3d": 0.8952,
+            "train_sec": 77.97,
+            "seed": 2
+          },
+          {
+            "psnr": 32.1424,
+            "ssim": 0.9743,
+            "density_mse_3d": 0.00064,
+            "iou_3d": 0.9071,
+            "train_sec": 76.08,
+            "seed": 3
+          },
+          {
+            "psnr": 31.7643,
+            "ssim": 0.97197,
+            "density_mse_3d": 0.000617,
+            "iou_3d": 0.9031,
+            "train_sec": 75.11,
+            "seed": 4
+          }
+        ],
+        "stage_c_no_det": [
+          {
+            "psnr": 31.6869,
+            "ssim": 0.96812,
+            "density_mse_3d": 0.00064,
+            "iou_3d": 0.9092,
+            "train_sec": 57.85,
+            "seed": 0
+          },
+          {
+            "psnr": 32.1343,
+            "ssim": 0.96831,
+            "density_mse_3d": 0.000527,
+            "iou_3d": 0.9286,
+            "train_sec": 55.54,
+            "seed": 1
+          },
+          {
+            "psnr": 31.5349,
+            "ssim": 0.9714,
+            "density_mse_3d": 0.000748,
+            "iou_3d": 0.9004,
+            "train_sec": 54.31,
+            "seed": 2
+          },
+          {
+            "psnr": 32.0318,
+            "ssim": 0.97359,
+            "density_mse_3d": 0.000635,
+            "iou_3d": 0.9016,
+            "train_sec": 54.46,
+            "seed": 3
+          },
+          {
+            "psnr": 31.83,
+            "ssim": 0.97165,
+            "density_mse_3d": 0.000559,
+            "iou_3d": 0.9079,
+            "train_sec": 55.25,
+            "seed": 4
+          }
+        ],
+        "stage_c_full": [
+          {
+            "psnr": 32.0319,
+            "ssim": 0.96914,
+            "density_mse_3d": 0.000608,
+            "iou_3d": 0.9118,
+            "train_sec": 54.7,
+            "seed": 0
+          },
+          {
+            "psnr": 32.0317,
+            "ssim": 0.96817,
+            "density_mse_3d": 0.000574,
+            "iou_3d": 0.9179,
+            "train_sec": 57.31,
+            "seed": 1
+          },
+          {
+            "psnr": 31.6431,
+            "ssim": 0.97181,
+            "density_mse_3d": 0.000724,
+            "iou_3d": 0.8956,
+            "train_sec": 55.54,
+            "seed": 2
+          },
+          {
+            "psnr": 31.9551,
+            "ssim": 0.97342,
+            "density_mse_3d": 0.000668,
+            "iou_3d": 0.9034,
+            "train_sec": 55.09,
+            "seed": 3
+          },
+          {
+            "psnr": 31.8877,
+            "ssim": 0.97178,
+            "density_mse_3d": 0.000582,
+            "iou_3d": 0.9097,
+            "train_sec": 55.62,
+            "seed": 4
+          }
+        ],
+        "sachs_ewa_jacobi": [
+          {
+            "psnr": 31.1775,
+            "ssim": 0.96115,
+            "density_mse_3d": 0.000854,
+            "iou_3d": 0.8948,
+            "train_sec": 124.57,
+            "seed": 0
+          },
+          {
+            "psnr": 30.8896,
+            "ssim": 0.9594,
+            "density_mse_3d": 0.00079,
+            "iou_3d": 0.9101,
+            "train_sec": 123.07,
+            "seed": 1
+          },
+          {
+            "psnr": 31.0448,
+            "ssim": 0.96534,
+            "density_mse_3d": 0.000899,
+            "iou_3d": 0.8918,
+            "train_sec": 123.96,
+            "seed": 2
+          },
+          {
+            "psnr": 31.1402,
+            "ssim": 0.96501,
+            "density_mse_3d": 0.000975,
+            "iou_3d": 0.8866,
+            "train_sec": 125.12,
+            "seed": 3
+          },
+          {
+            "psnr": 31.3422,
+            "ssim": 0.96308,
+            "density_mse_3d": 0.000714,
+            "iou_3d": 0.8948,
+            "train_sec": 121.83,
+            "seed": 4
+          }
+        ]
+      },
+      "summary": {
+        "uncorrected_erf": {
+          "psnr": {
+            "mean": 31.9092,
+            "std": 0.32043,
+            "ci95_half": 0.3978
+          },
+          "ssim": {
+            "mean": 0.97068,
+            "std": 0.00224,
+            "ci95_half": 0.00278
+          },
+          "density_mse_3d": {
+            "mean": 0.00064,
+            "std": 0.0001,
+            "ci95_half": 0.00012
+          },
+          "iou_3d": {
+            "mean": 0.90958,
+            "std": 0.00788,
+            "ci95_half": 0.00978
+          },
+          "train_sec": {
+            "mean": 56.546,
+            "std": 2.62635,
+            "ci95_half": 3.26053
+          }
+        },
+        "uncorrected_gl2": {
+          "psnr": {
+            "mean": 31.91042,
+            "std": 0.18356,
+            "ci95_half": 0.22789
+          },
+          "psnr_paired_diff": {
+            "mean": 0.00122,
+            "std": 0.16153,
+            "ci95_half": 0.20053,
+            "t_stat": 0.017,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97073,
+            "std": 0.0023,
+            "ci95_half": 0.00286
+          },
+          "ssim_paired_diff": {
+            "mean": 5e-05,
+            "std": 0.00055,
+            "ci95_half": 0.00068,
+            "t_stat": 0.195,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00063,
+            "std": 9e-05,
+            "ci95_half": 0.00011
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -2e-05,
+            "std": 3e-05,
+            "ci95_half": 4e-05,
+            "t_stat": -1.208,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.91092,
+            "std": 0.01057,
+            "ci95_half": 0.01312
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00134,
+            "std": 0.00569,
+            "ci95_half": 0.00707,
+            "t_stat": 0.526,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 51.29,
+            "std": 0.44777,
+            "ci95_half": 0.55589
+          },
+          "train_sec_paired_diff": {
+            "mean": -5.256,
+            "std": 2.58135,
+            "ci95_half": 3.20466,
+            "t_stat": -4.553,
+            "significant_95": true
+          }
+        },
+        "osculating_gl2": {
+          "psnr": {
+            "mean": 31.89914,
+            "std": 0.23338,
+            "ci95_half": 0.28973
+          },
+          "psnr_paired_diff": {
+            "mean": -0.01006,
+            "std": 0.21698,
+            "ci95_half": 0.26938,
+            "t_stat": -0.104,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97072,
+            "std": 0.00261,
+            "ci95_half": 0.00324
+          },
+          "ssim_paired_diff": {
+            "mean": 4e-05,
+            "std": 0.00062,
+            "ci95_half": 0.00077,
+            "t_stat": 0.152,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00063,
+            "std": 7e-05,
+            "ci95_half": 9e-05
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -2e-05,
+            "std": 5e-05,
+            "ci95_half": 6e-05,
+            "t_stat": -0.788,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.9112,
+            "std": 0.01131,
+            "ci95_half": 0.01404
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00162,
+            "std": 0.00684,
+            "ci95_half": 0.0085,
+            "t_stat": 0.529,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 51.33,
+            "std": 0.34366,
+            "ci95_half": 0.42664
+          },
+          "train_sec_paired_diff": {
+            "mean": -5.216,
+            "std": 2.60967,
+            "ci95_half": 3.23981,
+            "t_stat": -4.469,
+            "significant_95": true
+          }
+        },
+        "osculating_gl3": {
+          "psnr": {
+            "mean": 31.90218,
+            "std": 0.26685,
+            "ci95_half": 0.33129
+          },
+          "psnr_paired_diff": {
+            "mean": -0.00702,
+            "std": 0.15084,
+            "ci95_half": 0.18726,
+            "t_stat": -0.104,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97073,
+            "std": 0.00259,
+            "ci95_half": 0.00321
+          },
+          "ssim_paired_diff": {
+            "mean": 5e-05,
+            "std": 0.00036,
+            "ci95_half": 0.00045,
+            "t_stat": 0.282,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00064,
+            "std": 8e-05,
+            "ci95_half": 0.0001
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -1e-05,
+            "std": 2e-05,
+            "ci95_half": 3e-05,
+            "t_stat": -0.745,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.90908,
+            "std": 0.0145,
+            "ci95_half": 0.018
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.0005,
+            "std": 0.0072,
+            "ci95_half": 0.00894,
+            "t_stat": -0.155,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 75.914,
+            "std": 1.32164,
+            "ci95_half": 1.64077
+          },
+          "train_sec_paired_diff": {
+            "mean": 19.368,
+            "std": 1.74385,
+            "ci95_half": 2.16493,
+            "t_stat": 24.835,
+            "significant_95": true
+          }
+        },
+        "stage_c_no_det": {
+          "psnr": {
+            "mean": 31.84358,
+            "std": 0.24493,
+            "ci95_half": 0.30407
+          },
+          "psnr_paired_diff": {
+            "mean": -0.06562,
+            "std": 0.2014,
+            "ci95_half": 0.25003,
+            "t_stat": -0.729,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97061,
+            "std": 0.00235,
+            "ci95_half": 0.00292
+          },
+          "ssim_paired_diff": {
+            "mean": -7e-05,
+            "std": 0.00056,
+            "ci95_half": 0.00069,
+            "t_stat": -0.273,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00062,
+            "std": 9e-05,
+            "ci95_half": 0.00011
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -2e-05,
+            "std": 4e-05,
+            "ci95_half": 6e-05,
+            "t_stat": -1.015,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.90954,
+            "std": 0.01132,
+            "ci95_half": 0.01405
+          },
+          "iou_3d_paired_diff": {
+            "mean": -4e-05,
+            "std": 0.00502,
+            "ci95_half": 0.00623,
+            "t_stat": -0.018,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 55.482,
+            "std": 1.4215,
+            "ci95_half": 1.76475
+          },
+          "train_sec_paired_diff": {
+            "mean": -1.064,
+            "std": 3.62299,
+            "ci95_half": 4.49781,
+            "t_stat": -0.657,
+            "significant_95": false
+          }
+        },
+        "stage_c_full": {
+          "psnr": {
+            "mean": 31.9099,
+            "std": 0.16081,
+            "ci95_half": 0.19964
+          },
+          "psnr_paired_diff": {
+            "mean": 0.0007,
+            "std": 0.17503,
+            "ci95_half": 0.21729,
+            "t_stat": 0.009,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97086,
+            "std": 0.00215,
+            "ci95_half": 0.00267
+          },
+          "ssim_paired_diff": {
+            "mean": 0.00018,
+            "std": 0.00058,
+            "ci95_half": 0.00072,
+            "t_stat": 0.697,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00063,
+            "std": 6e-05,
+            "ci95_half": 8e-05
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -1e-05,
+            "std": 5e-05,
+            "ci95_half": 6e-05,
+            "t_stat": -0.497,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.90768,
+            "std": 0.00851,
+            "ci95_half": 0.01057
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.0019,
+            "std": 0.00661,
+            "ci95_half": 0.0082,
+            "t_stat": -0.643,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 55.652,
+            "std": 0.99808,
+            "ci95_half": 1.23909
+          },
+          "train_sec_paired_diff": {
+            "mean": -0.894,
+            "std": 3.14403,
+            "ci95_half": 3.9032,
+            "t_stat": -0.636,
+            "significant_95": false
+          }
+        },
+        "sachs_ewa_jacobi": {
+          "psnr": {
+            "mean": 31.11886,
+            "std": 0.1672,
+            "ci95_half": 0.20757
+          },
+          "psnr_paired_diff": {
+            "mean": -0.79034,
+            "std": 0.40672,
+            "ci95_half": 0.50493,
+            "t_stat": -4.345,
+            "significant_95": true
+          },
+          "ssim": {
+            "mean": 0.9628,
+            "std": 0.00253,
+            "ci95_half": 0.00315
+          },
+          "ssim_paired_diff": {
+            "mean": -0.00789,
+            "std": 0.00149,
+            "ci95_half": 0.00185,
+            "t_stat": -11.802,
+            "significant_95": true
+          },
+          "density_mse_3d": {
+            "mean": 0.00085,
+            "std": 0.0001,
+            "ci95_half": 0.00012
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 0.0002,
+            "std": 0.00011,
+            "ci95_half": 0.00013,
+            "t_stat": 4.226,
+            "significant_95": true
+          },
+          "iou_3d": {
+            "mean": 0.89562,
+            "std": 0.00876,
+            "ci95_half": 0.01088
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.01396,
+            "std": 0.00414,
+            "ci95_half": 0.00514,
+            "t_stat": -7.534,
+            "significant_95": true
+          },
+          "train_sec": {
+            "mean": 123.71,
+            "std": 1.29752,
+            "ci95_half": 1.61082
+          },
+          "train_sec_paired_diff": {
+            "mean": 67.164,
+            "std": 1.93046,
+            "ci95_half": 2.3966,
+            "t_stat": 77.797,
+            "significant_95": true
+          }
+        }
+      }
+    },
+    "moderate_M0.50_coarse0.14": {
+      "per_seed": {
+        "uncorrected_erf": [
+          {
+            "psnr": 27.7903,
+            "ssim": 0.92692,
+            "density_mse_3d": 0.001038,
+            "iou_3d": 0.8778,
+            "train_sec": 22.18,
+            "seed": 0
+          },
+          {
+            "psnr": 27.9182,
+            "ssim": 0.93408,
+            "density_mse_3d": 0.000694,
+            "iou_3d": 0.9044,
+            "train_sec": 26.84,
+            "seed": 1
+          },
+          {
+            "psnr": 28.7881,
+            "ssim": 0.93945,
+            "density_mse_3d": 0.00136,
+            "iou_3d": 0.8566,
+            "train_sec": 26.53,
+            "seed": 2
+          },
+          {
+            "psnr": 28.0967,
+            "ssim": 0.93635,
+            "density_mse_3d": 0.001859,
+            "iou_3d": 0.8548,
+            "train_sec": 27.68,
+            "seed": 3
+          },
+          {
+            "psnr": 28.3393,
+            "ssim": 0.9373,
+            "density_mse_3d": 0.001693,
+            "iou_3d": 0.8741,
+            "train_sec": 27.93,
+            "seed": 4
+          }
+        ],
+        "uncorrected_gl2": [
+          {
+            "psnr": 27.762,
+            "ssim": 0.92652,
+            "density_mse_3d": 0.000964,
+            "iou_3d": 0.8772,
+            "train_sec": 24.67,
+            "seed": 0
+          },
+          {
+            "psnr": 27.8917,
+            "ssim": 0.9331,
+            "density_mse_3d": 0.000697,
+            "iou_3d": 0.903,
+            "train_sec": 25.07,
+            "seed": 1
+          },
+          {
+            "psnr": 28.9563,
+            "ssim": 0.94019,
+            "density_mse_3d": 0.001372,
+            "iou_3d": 0.8544,
+            "train_sec": 24.76,
+            "seed": 2
+          },
+          {
+            "psnr": 28.1185,
+            "ssim": 0.93651,
+            "density_mse_3d": 0.001944,
+            "iou_3d": 0.8437,
+            "train_sec": 26.01,
+            "seed": 3
+          },
+          {
+            "psnr": 28.4006,
+            "ssim": 0.93824,
+            "density_mse_3d": 0.001522,
+            "iou_3d": 0.8803,
+            "train_sec": 24.7,
+            "seed": 4
+          }
+        ],
+        "osculating_gl2": [
+          {
+            "psnr": 27.7544,
+            "ssim": 0.92653,
+            "density_mse_3d": 0.000964,
+            "iou_3d": 0.8739,
+            "train_sec": 26.55,
+            "seed": 0
+          },
+          {
+            "psnr": 27.9089,
+            "ssim": 0.93341,
+            "density_mse_3d": 0.000682,
+            "iou_3d": 0.9027,
+            "train_sec": 27.95,
+            "seed": 1
+          },
+          {
+            "psnr": 29.1613,
+            "ssim": 0.94154,
+            "density_mse_3d": 0.001443,
+            "iou_3d": 0.8513,
+            "train_sec": 25.16,
+            "seed": 2
+          },
+          {
+            "psnr": 28.032,
+            "ssim": 0.9351,
+            "density_mse_3d": 0.002086,
+            "iou_3d": 0.8351,
+            "train_sec": 24.93,
+            "seed": 3
+          },
+          {
+            "psnr": 28.388,
+            "ssim": 0.93862,
+            "density_mse_3d": 0.001551,
+            "iou_3d": 0.8842,
+            "train_sec": 25.08,
+            "seed": 4
+          }
+        ],
+        "osculating_gl3": [
+          {
+            "psnr": 27.7305,
+            "ssim": 0.92548,
+            "density_mse_3d": 0.001062,
+            "iou_3d": 0.876,
+            "train_sec": 37.15,
+            "seed": 0
+          },
+          {
+            "psnr": 27.9552,
+            "ssim": 0.93446,
+            "density_mse_3d": 0.000678,
+            "iou_3d": 0.9119,
+            "train_sec": 37.23,
+            "seed": 1
+          },
+          {
+            "psnr": 28.9637,
+            "ssim": 0.94007,
+            "density_mse_3d": 0.001455,
+            "iou_3d": 0.8527,
+            "train_sec": 37.33,
+            "seed": 2
+          },
+          {
+            "psnr": 27.9521,
+            "ssim": 0.93517,
+            "density_mse_3d": 0.002087,
+            "iou_3d": 0.8408,
+            "train_sec": 38.35,
+            "seed": 3
+          },
+          {
+            "psnr": 28.4737,
+            "ssim": 0.93843,
+            "density_mse_3d": 0.001565,
+            "iou_3d": 0.8821,
+            "train_sec": 38.73,
+            "seed": 4
+          }
+        ],
+        "stage_c_no_det": [
+          {
+            "psnr": 27.6549,
+            "ssim": 0.92554,
+            "density_mse_3d": 0.001072,
+            "iou_3d": 0.8747,
+            "train_sec": 26.09,
+            "seed": 0
+          },
+          {
+            "psnr": 27.9159,
+            "ssim": 0.93391,
+            "density_mse_3d": 0.000653,
+            "iou_3d": 0.8996,
+            "train_sec": 25.84,
+            "seed": 1
+          },
+          {
+            "psnr": 29.1925,
+            "ssim": 0.94114,
+            "density_mse_3d": 0.001508,
+            "iou_3d": 0.844,
+            "train_sec": 25.94,
+            "seed": 2
+          },
+          {
+            "psnr": 28.1324,
+            "ssim": 0.93615,
+            "density_mse_3d": 0.001933,
+            "iou_3d": 0.838,
+            "train_sec": 36.36,
+            "seed": 3
+          },
+          {
+            "psnr": 28.5296,
+            "ssim": 0.9389,
+            "density_mse_3d": 0.001797,
+            "iou_3d": 0.8659,
+            "train_sec": 121.17,
+            "seed": 4
+          }
+        ],
+        "stage_c_full": [
+          {
+            "psnr": 27.7011,
+            "ssim": 0.92606,
+            "density_mse_3d": 0.00103,
+            "iou_3d": 0.8697,
+            "train_sec": 144.21,
+            "seed": 0
+          },
+          {
+            "psnr": 27.9851,
+            "ssim": 0.93477,
+            "density_mse_3d": 0.000618,
+            "iou_3d": 0.9074,
+            "train_sec": 115.86,
+            "seed": 1
+          },
+          {
+            "psnr": 29.0401,
+            "ssim": 0.94026,
+            "density_mse_3d": 0.001483,
+            "iou_3d": 0.8447,
+            "train_sec": 51.79,
+            "seed": 2
+          },
+          {
+            "psnr": 28.1338,
+            "ssim": 0.93609,
+            "density_mse_3d": 0.001992,
+            "iou_3d": 0.8373,
+            "train_sec": 41.51,
+            "seed": 3
+          },
+          {
+            "psnr": 28.4778,
+            "ssim": 0.93889,
+            "density_mse_3d": 0.001772,
+            "iou_3d": 0.8671,
+            "train_sec": 42.24,
+            "seed": 4
+          }
+        ],
+        "sachs_ewa_jacobi": [
+          {
+            "psnr": 27.6892,
+            "ssim": 0.92193,
+            "density_mse_3d": 0.000861,
+            "iou_3d": 0.8759,
+            "train_sec": 107.39,
+            "seed": 0
+          },
+          {
+            "psnr": 27.71,
+            "ssim": 0.92549,
+            "density_mse_3d": 0.000758,
+            "iou_3d": 0.9083,
+            "train_sec": 110.74,
+            "seed": 1
+          },
+          {
+            "psnr": 27.7507,
+            "ssim": 0.92639,
+            "density_mse_3d": 0.001059,
+            "iou_3d": 0.8753,
+            "train_sec": 213.63,
+            "seed": 2
+          },
+          {
+            "psnr": 27.632,
+            "ssim": 0.92593,
+            "density_mse_3d": 0.000855,
+            "iou_3d": 0.8927,
+            "train_sec": 65.32,
+            "seed": 3
+          },
+          {
+            "psnr": 27.6132,
+            "ssim": 0.92634,
+            "density_mse_3d": 0.000961,
+            "iou_3d": 0.8988,
+            "train_sec": 58.07,
+            "seed": 4
+          }
+        ]
+      },
+      "summary": {
+        "uncorrected_erf": {
+          "psnr": {
+            "mean": 28.18652,
+            "std": 0.39443,
+            "ci95_half": 0.48967
+          },
+          "ssim": {
+            "mean": 0.93482,
+            "std": 0.00482,
+            "ci95_half": 0.00598
+          },
+          "density_mse_3d": {
+            "mean": 0.00133,
+            "std": 0.00047,
+            "ci95_half": 0.00059
+          },
+          "iou_3d": {
+            "mean": 0.87354,
+            "std": 0.02006,
+            "ci95_half": 0.0249
+          },
+          "train_sec": {
+            "mean": 26.232,
+            "std": 2.33758,
+            "ci95_half": 2.90202
+          }
+        },
+        "uncorrected_gl2": {
+          "psnr": {
+            "mean": 28.22582,
+            "std": 0.47498,
+            "ci95_half": 0.58967
+          },
+          "psnr_paired_diff": {
+            "mean": 0.0393,
+            "std": 0.08109,
+            "ci95_half": 0.10068,
+            "t_stat": 1.084,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.93491,
+            "std": 0.00537,
+            "ci95_half": 0.00666
+          },
+          "ssim_paired_diff": {
+            "mean": 9e-05,
+            "std": 0.0008,
+            "ci95_half": 0.00099,
+            "t_stat": 0.258,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.0013,
+            "std": 0.00049,
+            "ci95_half": 0.0006
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -3e-05,
+            "std": 0.0001,
+            "ci95_half": 0.00012,
+            "t_stat": -0.666,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.87172,
+            "std": 0.02328,
+            "ci95_half": 0.0289
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.00182,
+            "std": 0.00617,
+            "ci95_half": 0.00766,
+            "t_stat": -0.66,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 25.042,
+            "std": 0.56407,
+            "ci95_half": 0.70027
+          },
+          "train_sec_paired_diff": {
+            "mean": -1.19,
+            "std": 2.1568,
+            "ci95_half": 2.6776,
+            "t_stat": -1.234,
+            "significant_95": false
+          }
+        },
+        "osculating_gl2": {
+          "psnr": {
+            "mean": 28.24892,
+            "std": 0.56103,
+            "ci95_half": 0.69649
+          },
+          "psnr_paired_diff": {
+            "mean": 0.0624,
+            "std": 0.17871,
+            "ci95_half": 0.22186,
+            "t_stat": 0.781,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.93504,
+            "std": 0.0057,
+            "ci95_half": 0.00708
+          },
+          "ssim_paired_diff": {
+            "mean": 0.00022,
+            "std": 0.00142,
+            "ci95_half": 0.00176,
+            "t_stat": 0.347,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00135,
+            "std": 0.00054,
+            "ci95_half": 0.00068
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 2e-05,
+            "std": 0.00014,
+            "ci95_half": 0.00018,
+            "t_stat": 0.255,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.86944,
+            "std": 0.0267,
+            "ci95_half": 0.03315
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.0041,
+            "std": 0.01063,
+            "ci95_half": 0.0132,
+            "t_stat": -0.862,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 25.934,
+            "std": 1.30193,
+            "ci95_half": 1.6163
+          },
+          "train_sec_paired_diff": {
+            "mean": -0.298,
+            "std": 3.05969,
+            "ci95_half": 3.7985,
+            "t_stat": -0.218,
+            "significant_95": false
+          }
+        },
+        "osculating_gl3": {
+          "psnr": {
+            "mean": 28.21504,
+            "std": 0.49971,
+            "ci95_half": 0.62037
+          },
+          "psnr_paired_diff": {
+            "mean": 0.02852,
+            "std": 0.13293,
+            "ci95_half": 0.16503,
+            "t_stat": 0.48,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.93472,
+            "std": 0.00566,
+            "ci95_half": 0.00702
+          },
+          "ssim_paired_diff": {
+            "mean": -0.0001,
+            "std": 0.00114,
+            "ci95_half": 0.00142,
+            "t_stat": -0.192,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00137,
+            "std": 0.00053,
+            "ci95_half": 0.00066
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 4e-05,
+            "std": 0.00013,
+            "ci95_half": 0.00016,
+            "t_stat": 0.686,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.8727,
+            "std": 0.02763,
+            "ci95_half": 0.0343
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.00084,
+            "std": 0.0091,
+            "ci95_half": 0.0113,
+            "t_stat": -0.206,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 37.758,
+            "std": 0.72919,
+            "ci95_half": 0.90527
+          },
+          "train_sec_paired_diff": {
+            "mean": 11.526,
+            "std": 1.93252,
+            "ci95_half": 2.39915,
+            "t_stat": 13.336,
+            "significant_95": true
+          }
+        },
+        "stage_c_no_det": {
+          "psnr": {
+            "mean": 28.28506,
+            "std": 0.59999,
+            "ci95_half": 0.74486
+          },
+          "psnr_paired_diff": {
+            "mean": 0.09854,
+            "std": 0.20665,
+            "ci95_half": 0.25655,
+            "t_stat": 1.066,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.93513,
+            "std": 0.00602,
+            "ci95_half": 0.00747
+          },
+          "ssim_paired_diff": {
+            "mean": 0.00031,
+            "std": 0.00131,
+            "ci95_half": 0.00163,
+            "t_stat": 0.524,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00139,
+            "std": 0.00053,
+            "ci95_half": 0.00066
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 6e-05,
+            "std": 7e-05,
+            "ci95_half": 9e-05,
+            "t_stat": 1.984,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.86444,
+            "std": 0.0248,
+            "ci95_half": 0.03079
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.0091,
+            "std": 0.00563,
+            "ci95_half": 0.00699,
+            "t_stat": -3.614,
+            "significant_95": true
+          },
+          "train_sec": {
+            "mean": 47.08,
+            "std": 41.66192,
+            "ci95_half": 51.72182
+          },
+          "train_sec_paired_diff": {
+            "mean": 20.848,
+            "std": 40.65858,
+            "ci95_half": 50.4762,
+            "t_stat": 1.147,
+            "significant_95": false
+          }
+        },
+        "stage_c_full": {
+          "psnr": {
+            "mean": 28.26758,
+            "std": 0.51468,
+            "ci95_half": 0.63895
+          },
+          "psnr_paired_diff": {
+            "mean": 0.08106,
+            "std": 0.12614,
+            "ci95_half": 0.15659,
+            "t_stat": 1.437,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.93521,
+            "std": 0.00556,
+            "ci95_half": 0.0069
+          },
+          "ssim_paired_diff": {
+            "mean": 0.00039,
+            "std": 0.00096,
+            "ci95_half": 0.00119,
+            "t_stat": 0.917,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00138,
+            "std": 0.00056,
+            "ci95_half": 0.00069
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 5e-05,
+            "std": 9e-05,
+            "ci95_half": 0.00011,
+            "t_stat": 1.249,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.86524,
+            "std": 0.0274,
+            "ci95_half": 0.03402
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.0083,
+            "std": 0.00753,
+            "ci95_half": 0.00935,
+            "t_stat": -2.464,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 79.122,
+            "std": 47.71821,
+            "ci95_half": 59.24049
+          },
+          "train_sec_paired_diff": {
+            "mean": 52.89,
+            "std": 49.65691,
+            "ci95_half": 61.64731,
+            "t_stat": 2.382,
+            "significant_95": false
+          }
+        },
+        "sachs_ewa_jacobi": {
+          "psnr": {
+            "mean": 27.67902,
+            "std": 0.05645,
+            "ci95_half": 0.07008
+          },
+          "psnr_paired_diff": {
+            "mean": -0.5075,
+            "std": 0.38248,
+            "ci95_half": 0.47483,
+            "t_stat": -2.967,
+            "significant_95": true
+          },
+          "ssim": {
+            "mean": 0.92522,
+            "std": 0.00187,
+            "ci95_half": 0.00232
+          },
+          "ssim_paired_diff": {
+            "mean": -0.0096,
+            "std": 0.00303,
+            "ci95_half": 0.00376,
+            "t_stat": -7.083,
+            "significant_95": true
+          },
+          "density_mse_3d": {
+            "mean": 0.0009,
+            "std": 0.00011,
+            "ci95_half": 0.00014
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -0.00043,
+            "std": 0.00043,
+            "ci95_half": 0.00054,
+            "t_stat": -2.227,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.8902,
+            "std": 0.01444,
+            "ci95_half": 0.01793
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.01666,
+            "std": 0.01603,
+            "ci95_half": 0.01989,
+            "t_stat": 2.325,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 111.03,
+            "std": 62.11735,
+            "ci95_half": 77.11651
+          },
+          "train_sec_paired_diff": {
+            "mean": 84.798,
+            "std": 62.60601,
+            "ci95_half": 77.72316,
+            "t_stat": 3.029,
+            "significant_95": true
+          }
+        }
+      }
+    },
+    "strong_M0.85_coarse0.14": {
+      "per_seed": {
+        "uncorrected_erf": [
+          {
+            "psnr": 32.0045,
+            "ssim": 0.96877,
+            "density_mse_3d": 0.000637,
+            "iou_3d": 0.9142,
+            "train_sec": 23.71,
+            "seed": 0
+          },
+          {
+            "psnr": 32.0924,
+            "ssim": 0.96791,
+            "density_mse_3d": 0.000541,
+            "iou_3d": 0.9256,
+            "train_sec": 23.65,
+            "seed": 1
+          },
+          {
+            "psnr": 31.7008,
+            "ssim": 0.97192,
+            "density_mse_3d": 0.000828,
+            "iou_3d": 0.8919,
+            "train_sec": 23.99,
+            "seed": 2
+          },
+          {
+            "psnr": 31.8255,
+            "ssim": 0.9732,
+            "density_mse_3d": 0.000683,
+            "iou_3d": 0.9008,
+            "train_sec": 27.12,
+            "seed": 3
+          },
+          {
+            "psnr": 31.898,
+            "ssim": 0.97197,
+            "density_mse_3d": 0.000621,
+            "iou_3d": 0.9084,
+            "train_sec": 24.43,
+            "seed": 4
+          }
+        ],
+        "uncorrected_gl2": [
+          {
+            "psnr": 31.9413,
+            "ssim": 0.96856,
+            "density_mse_3d": 0.000661,
+            "iou_3d": 0.9123,
+            "train_sec": 22.83,
+            "seed": 0
+          },
+          {
+            "psnr": 31.9141,
+            "ssim": 0.96704,
+            "density_mse_3d": 0.000578,
+            "iou_3d": 0.9186,
+            "train_sec": 24.97,
+            "seed": 1
+          },
+          {
+            "psnr": 31.3864,
+            "ssim": 0.97097,
+            "density_mse_3d": 0.000812,
+            "iou_3d": 0.9013,
+            "train_sec": 24.55,
+            "seed": 2
+          },
+          {
+            "psnr": 31.7309,
+            "ssim": 0.97366,
+            "density_mse_3d": 0.000699,
+            "iou_3d": 0.8928,
+            "train_sec": 25.95,
+            "seed": 3
+          },
+          {
+            "psnr": 31.8831,
+            "ssim": 0.97132,
+            "density_mse_3d": 0.000601,
+            "iou_3d": 0.9172,
+            "train_sec": 28.18,
+            "seed": 4
+          }
+        ],
+        "osculating_gl2": [
+          {
+            "psnr": 32.0177,
+            "ssim": 0.96908,
+            "density_mse_3d": 0.000623,
+            "iou_3d": 0.9156,
+            "train_sec": 26.38,
+            "seed": 0
+          },
+          {
+            "psnr": 31.9029,
+            "ssim": 0.9674,
+            "density_mse_3d": 0.000611,
+            "iou_3d": 0.9164,
+            "train_sec": 22.85,
+            "seed": 1
+          },
+          {
+            "psnr": 31.3904,
+            "ssim": 0.97086,
+            "density_mse_3d": 0.000786,
+            "iou_3d": 0.9014,
+            "train_sec": 22.42,
+            "seed": 2
+          },
+          {
+            "psnr": 31.8666,
+            "ssim": 0.97348,
+            "density_mse_3d": 0.000659,
+            "iou_3d": 0.8927,
+            "train_sec": 22.65,
+            "seed": 3
+          },
+          {
+            "psnr": 31.9128,
+            "ssim": 0.97107,
+            "density_mse_3d": 0.000546,
+            "iou_3d": 0.9154,
+            "train_sec": 24.58,
+            "seed": 4
+          }
+        ],
+        "osculating_gl3": [
+          {
+            "psnr": 31.8416,
+            "ssim": 0.96859,
+            "density_mse_3d": 0.000647,
+            "iou_3d": 0.9093,
+            "train_sec": 33.76,
+            "seed": 0
+          },
+          {
+            "psnr": 32.0234,
+            "ssim": 0.96798,
+            "density_mse_3d": 0.000551,
+            "iou_3d": 0.9191,
+            "train_sec": 34.2,
+            "seed": 1
+          },
+          {
+            "psnr": 31.4852,
+            "ssim": 0.97094,
+            "density_mse_3d": 0.000789,
+            "iou_3d": 0.9007,
+            "train_sec": 38.17,
+            "seed": 2
+          },
+          {
+            "psnr": 31.7196,
+            "ssim": 0.97295,
+            "density_mse_3d": 0.000691,
+            "iou_3d": 0.8967,
+            "train_sec": 33.5,
+            "seed": 3
+          },
+          {
+            "psnr": 31.8633,
+            "ssim": 0.97157,
+            "density_mse_3d": 0.000571,
+            "iou_3d": 0.9169,
+            "train_sec": 37.1,
+            "seed": 4
+          }
+        ],
+        "stage_c_no_det": [
+          {
+            "psnr": 31.8968,
+            "ssim": 0.9685,
+            "density_mse_3d": 0.000596,
+            "iou_3d": 0.9156,
+            "train_sec": 29.5,
+            "seed": 0
+          },
+          {
+            "psnr": 32.0755,
+            "ssim": 0.96749,
+            "density_mse_3d": 0.000518,
+            "iou_3d": 0.9196,
+            "train_sec": 66.67,
+            "seed": 1
+          },
+          {
+            "psnr": 31.5941,
+            "ssim": 0.97172,
+            "density_mse_3d": 0.000722,
+            "iou_3d": 0.9096,
+            "train_sec": 44.77,
+            "seed": 2
+          },
+          {
+            "psnr": 32.0092,
+            "ssim": 0.97366,
+            "density_mse_3d": 0.00057,
+            "iou_3d": 0.8987,
+            "train_sec": 38.73,
+            "seed": 3
+          },
+          {
+            "psnr": 32.0117,
+            "ssim": 0.9719,
+            "density_mse_3d": 0.00052,
+            "iou_3d": 0.9159,
+            "train_sec": 42.13,
+            "seed": 4
+          }
+        ],
+        "stage_c_full": [
+          {
+            "psnr": 31.9525,
+            "ssim": 0.96902,
+            "density_mse_3d": 0.000584,
+            "iou_3d": 0.9104,
+            "train_sec": 38.84,
+            "seed": 0
+          },
+          {
+            "psnr": 32.1136,
+            "ssim": 0.96821,
+            "density_mse_3d": 0.000505,
+            "iou_3d": 0.9177,
+            "train_sec": 45.66,
+            "seed": 1
+          },
+          {
+            "psnr": 31.5462,
+            "ssim": 0.97172,
+            "density_mse_3d": 0.000725,
+            "iou_3d": 0.9068,
+            "train_sec": 39.29,
+            "seed": 2
+          },
+          {
+            "psnr": 32.1672,
+            "ssim": 0.97438,
+            "density_mse_3d": 0.000544,
+            "iou_3d": 0.9047,
+            "train_sec": 40.43,
+            "seed": 3
+          },
+          {
+            "psnr": 31.806,
+            "ssim": 0.9712,
+            "density_mse_3d": 0.000558,
+            "iou_3d": 0.9089,
+            "train_sec": 38.89,
+            "seed": 4
+          }
+        ],
+        "sachs_ewa_jacobi": [
+          {
+            "psnr": 30.2409,
+            "ssim": 0.95817,
+            "density_mse_3d": 0.000838,
+            "iou_3d": 0.9003,
+            "train_sec": 103.25,
+            "seed": 0
+          },
+          {
+            "psnr": 29.9726,
+            "ssim": 0.9556,
+            "density_mse_3d": 0.000833,
+            "iou_3d": 0.9042,
+            "train_sec": 101.09,
+            "seed": 1
+          },
+          {
+            "psnr": 29.9554,
+            "ssim": 0.96168,
+            "density_mse_3d": 0.000958,
+            "iou_3d": 0.8847,
+            "train_sec": 103.41,
+            "seed": 2
+          },
+          {
+            "psnr": 29.8719,
+            "ssim": 0.96032,
+            "density_mse_3d": 0.001037,
+            "iou_3d": 0.8743,
+            "train_sec": 97.59,
+            "seed": 3
+          },
+          {
+            "psnr": 30.2373,
+            "ssim": 0.9593,
+            "density_mse_3d": 0.000742,
+            "iou_3d": 0.8936,
+            "train_sec": 101.66,
+            "seed": 4
+          }
+        ]
+      },
+      "summary": {
+        "uncorrected_erf": {
+          "psnr": {
+            "mean": 31.90424,
+            "std": 0.15255,
+            "ci95_half": 0.18938
+          },
+          "ssim": {
+            "mean": 0.97075,
+            "std": 0.00228,
+            "ci95_half": 0.00283
+          },
+          "density_mse_3d": {
+            "mean": 0.00066,
+            "std": 0.00011,
+            "ci95_half": 0.00013
+          },
+          "iou_3d": {
+            "mean": 0.90818,
+            "std": 0.01284,
+            "ci95_half": 0.01594
+          },
+          "train_sec": {
+            "mean": 24.58,
+            "std": 1.45293,
+            "ci95_half": 1.80376
+          }
+        },
+        "uncorrected_gl2": {
+          "psnr": {
+            "mean": 31.77116,
+            "std": 0.22998,
+            "ci95_half": 0.28552
+          },
+          "psnr_paired_diff": {
+            "mean": -0.13308,
+            "std": 0.11753,
+            "ci95_half": 0.14591,
+            "t_stat": -2.532,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97031,
+            "std": 0.00257,
+            "ci95_half": 0.00319
+          },
+          "ssim_paired_diff": {
+            "mean": -0.00044,
+            "std": 0.00058,
+            "ci95_half": 0.00072,
+            "t_stat": -1.708,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00067,
+            "std": 9e-05,
+            "ci95_half": 0.00011
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 1e-05,
+            "std": 3e-05,
+            "ci95_half": 3e-05,
+            "t_stat": 0.73,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.90844,
+            "std": 0.01107,
+            "ci95_half": 0.01375
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00026,
+            "std": 0.0084,
+            "ci95_half": 0.01043,
+            "t_stat": 0.069,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 25.296,
+            "std": 1.96781,
+            "ci95_half": 2.44297
+          },
+          "train_sec_paired_diff": {
+            "mean": 0.716,
+            "std": 1.98107,
+            "ci95_half": 2.45943,
+            "t_stat": 0.808,
+            "significant_95": false
+          }
+        },
+        "osculating_gl2": {
+          "psnr": {
+            "mean": 31.81808,
+            "std": 0.2456,
+            "ci95_half": 0.3049
+          },
+          "psnr_paired_diff": {
+            "mean": -0.08616,
+            "std": 0.1559,
+            "ci95_half": 0.19355,
+            "t_stat": -1.236,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97038,
+            "std": 0.00229,
+            "ci95_half": 0.00284
+          },
+          "ssim_paired_diff": {
+            "mean": -0.00038,
+            "std": 0.00064,
+            "ci95_half": 0.0008,
+            "t_stat": -1.305,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00064,
+            "std": 9e-05,
+            "ci95_half": 0.00011
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -2e-05,
+            "std": 5e-05,
+            "ci95_half": 7e-05,
+            "t_stat": -0.705,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.9083,
+            "std": 0.01073,
+            "ci95_half": 0.01332
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00012,
+            "std": 0.00854,
+            "ci95_half": 0.0106,
+            "t_stat": 0.031,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 23.776,
+            "std": 1.68755,
+            "ci95_half": 2.09504
+          },
+          "train_sec_paired_diff": {
+            "mean": -0.804,
+            "std": 2.59832,
+            "ci95_half": 3.22573,
+            "t_stat": -0.692,
+            "significant_95": false
+          }
+        },
+        "osculating_gl3": {
+          "psnr": {
+            "mean": 31.78662,
+            "std": 0.2002,
+            "ci95_half": 0.24854
+          },
+          "psnr_paired_diff": {
+            "mean": -0.11762,
+            "std": 0.0725,
+            "ci95_half": 0.09001,
+            "t_stat": -3.627,
+            "significant_95": true
+          },
+          "ssim": {
+            "mean": 0.97041,
+            "std": 0.00208,
+            "ci95_half": 0.00258
+          },
+          "ssim_paired_diff": {
+            "mean": -0.00035,
+            "std": 0.00039,
+            "ci95_half": 0.00049,
+            "t_stat": -1.985,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00065,
+            "std": 0.0001,
+            "ci95_half": 0.00012
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -1e-05,
+            "std": 3e-05,
+            "ci95_half": 4e-05,
+            "t_stat": -0.917,
+            "significant_95": false
+          },
+          "iou_3d": {
+            "mean": 0.90854,
+            "std": 0.00979,
+            "ci95_half": 0.01216
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00036,
+            "std": 0.00762,
+            "ci95_half": 0.00946,
+            "t_stat": 0.106,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 35.346,
+            "std": 2.13822,
+            "ci95_half": 2.65452
+          },
+          "train_sec_paired_diff": {
+            "mean": 10.766,
+            "std": 2.96129,
+            "ci95_half": 3.67634,
+            "t_stat": 8.129,
+            "significant_95": true
+          }
+        },
+        "stage_c_no_det": {
+          "psnr": {
+            "mean": 31.91746,
+            "std": 0.19187,
+            "ci95_half": 0.2382
+          },
+          "psnr_paired_diff": {
+            "mean": 0.01322,
+            "std": 0.13141,
+            "ci95_half": 0.16313,
+            "t_stat": 0.225,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97065,
+            "std": 0.00257,
+            "ci95_half": 0.00319
+          },
+          "ssim_paired_diff": {
+            "mean": -0.0001,
+            "std": 0.00034,
+            "ci95_half": 0.00042,
+            "t_stat": -0.662,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00059,
+            "std": 8e-05,
+            "ci95_half": 0.0001
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -8e-05,
+            "std": 4e-05,
+            "ci95_half": 5e-05,
+            "t_stat": -4.127,
+            "significant_95": true
+          },
+          "iou_3d": {
+            "mean": 0.91188,
+            "std": 0.00819,
+            "ci95_half": 0.01017
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.0037,
+            "std": 0.00927,
+            "ci95_half": 0.0115,
+            "t_stat": 0.893,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 44.36,
+            "std": 13.74221,
+            "ci95_half": 17.06047
+          },
+          "train_sec_paired_diff": {
+            "mean": 19.78,
+            "std": 14.21173,
+            "ci95_half": 17.64336,
+            "t_stat": 3.112,
+            "significant_95": true
+          }
+        },
+        "stage_c_full": {
+          "psnr": {
+            "mean": 31.9171,
+            "std": 0.25116,
+            "ci95_half": 0.31181
+          },
+          "psnr_paired_diff": {
+            "mean": 0.01286,
+            "std": 0.19458,
+            "ci95_half": 0.24157,
+            "t_stat": 0.148,
+            "significant_95": false
+          },
+          "ssim": {
+            "mean": 0.97091,
+            "std": 0.00243,
+            "ci95_half": 0.00302
+          },
+          "ssim_paired_diff": {
+            "mean": 0.00015,
+            "std": 0.00072,
+            "ci95_half": 0.00089,
+            "t_stat": 0.473,
+            "significant_95": false
+          },
+          "density_mse_3d": {
+            "mean": 0.00058,
+            "std": 8e-05,
+            "ci95_half": 0.0001
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": -8e-05,
+            "std": 4e-05,
+            "ci95_half": 5e-05,
+            "t_stat": -4.225,
+            "significant_95": true
+          },
+          "iou_3d": {
+            "mean": 0.9097,
+            "std": 0.00496,
+            "ci95_half": 0.00616
+          },
+          "iou_3d_paired_diff": {
+            "mean": 0.00152,
+            "std": 0.0087,
+            "ci95_half": 0.0108,
+            "t_stat": 0.391,
+            "significant_95": false
+          },
+          "train_sec": {
+            "mean": 40.622,
+            "std": 2.88825,
+            "ci95_half": 3.58566
+          },
+          "train_sec_paired_diff": {
+            "mean": 16.042,
+            "std": 3.42658,
+            "ci95_half": 4.25398,
+            "t_stat": 10.468,
+            "significant_95": true
+          }
+        },
+        "sachs_ewa_jacobi": {
+          "psnr": {
+            "mean": 30.05562,
+            "std": 0.17177,
+            "ci95_half": 0.21325
+          },
+          "psnr_paired_diff": {
+            "mean": -1.84862,
+            "std": 0.18558,
+            "ci95_half": 0.23039,
+            "t_stat": -22.274,
+            "significant_95": true
+          },
+          "ssim": {
+            "mean": 0.95901,
+            "std": 0.00231,
+            "ci95_half": 0.00286
+          },
+          "ssim_paired_diff": {
+            "mean": -0.01174,
+            "std": 0.00123,
+            "ci95_half": 0.00153,
+            "t_stat": -21.365,
+            "significant_95": true
+          },
+          "density_mse_3d": {
+            "mean": 0.00088,
+            "std": 0.00012,
+            "ci95_half": 0.00014
+          },
+          "density_mse_3d_paired_diff": {
+            "mean": 0.00022,
+            "std": 0.0001,
+            "ci95_half": 0.00013,
+            "t_stat": 4.827,
+            "significant_95": true
+          },
+          "iou_3d": {
+            "mean": 0.89142,
+            "std": 0.0121,
+            "ci95_half": 0.01502
+          },
+          "iou_3d_paired_diff": {
+            "mean": -0.01676,
+            "std": 0.00741,
+            "ci95_half": 0.0092,
+            "t_stat": -5.055,
+            "significant_95": true
+          },
+          "train_sec": {
+            "mean": 101.4,
+            "std": 2.35279,
+            "ci95_half": 2.9209
+          },
+          "train_sec_paired_diff": {
+            "mean": 76.82,
+            "std": 3.70922,
+            "ci95_half": 4.60487,
+            "t_stat": 46.31,
+            "significant_95": true
+          }
+        }
+      }
+    }
+  }
+}
