@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference this research prototype, please cite it as below."
+title: "Differentiable Curved-Ray 3D Reconstruction (Sing2)"
+type: software
+authors:
+  - family-names: "Kothadia"
+    given-names: "Khushi"
+repository-code: "https://github.com/KKothadia/sing2"
+url: "https://github.com/KKothadia/sing2"
+abstract: >-
+  An independent research investigation into physics-aware 3D volumetric
+  reconstruction from sparse 2D observations along curved Schwarzschild
+  null geodesics using differentiable PyTorch integration, variational
+  Sachs-Jacobi ray-bundle propagation, explicit curved subrays, and
+  3D Gaussian representations.
+keywords:
+  - differentiable-rendering
+  - 3d-gaussian-splatting
+  - general-relativity
+  - gravitational-lensing
+  - curved-ray-reconstruction
+version: "0.5.0-stage-e"
+date-released: "2026-12-04"
