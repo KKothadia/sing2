@@ -23,6 +23,7 @@ from src.data.synthetic import (
     generate_camera_rays,
     make_lookat_camera,
 )
+from src.models.curved_ray_variants import generate_subpixel_rays
 
 
 _A21 = 1 / 5
@@ -67,19 +68,9 @@ def render_independent_dopri5_view(
     if supersample <= 1:
         origins, dirs = generate_camera_rays(cam)
     else:
-        aspect = w_img / float(h_img)
-        half_h = math.tan(0.5 * cam.fov_rad)
-        half_w = half_h * aspect
-        ys = torch.linspace(1.0, -1.0, h_img * supersample, dtype=cam.pos.dtype)
-        xs = torch.linspace(-1.0, 1.0, w_img * supersample, dtype=cam.pos.dtype)
-        gy, gx = torch.meshgrid(ys, xs, indexing="ij")
-        dirs = (
-            cam.forward.view(1, 1, 3)
-            + (gx * half_w).unsqueeze(-1) * cam.right.view(1, 1, 3)
-            + (gy * half_h).unsqueeze(-1) * cam.up.view(1, 1, 3)
-        ).reshape(-1, 3)
-        dirs = dirs / torch.linalg.norm(dirs, dim=-1, keepdim=True)
-        origins = cam.pos.unsqueeze(0).expand(dirs.shape[0], 3)
+        o_sub, d_sub, _ = generate_subpixel_rays(cam, grid_n=supersample)
+        origins = o_sub.reshape(-1, 3)
+        dirs = d_sub.reshape(-1, 3)
 
     pos = origins.numpy().astype(np.float64).copy()
     vel = dirs.numpy().astype(np.float64).copy()
@@ -199,7 +190,8 @@ def render_independent_dopri5_view(
         h_step[idx, 0] = np.clip(hs[:, 0] * scale, 0.01, 0.55)
 
     if supersample > 1:
-        out = img.reshape(h_img, supersample, w_img, supersample, 3).mean(axis=(1, 3))
+        g2 = supersample * supersample
+        out = img.reshape(h_img, w_img, g2, 3).mean(axis=2)
     else:
         out = img.reshape(h_img, w_img, 3)
     return torch.from_numpy(out.astype(np.float32))

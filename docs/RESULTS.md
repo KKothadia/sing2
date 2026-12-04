@@ -110,3 +110,10 @@ Full dataset stored in [stage_c_results.json](file:///C:/Users/Khushi/Desktop/My
 2. **2D PSNR vs. 3D Geometry Divergence:** On `thick_tilted_torus`, `FourierMLP` slightly leads in 2D PSNR (`30.25` vs. `28.83 dB`) due to smooth view interpolation, yet trails by **~0.15 3D IoU** and **10× worse 3D Density MSE** (`0.01023` vs. `0.00097`).
 3. **Where Curvature Correction Helps vs. Matches:** Under moderate step size (`step_coeff=0.065`), `Curved 3DGS (Ours)` and `Curved 3DGS (No Corr)` perform within statistical noise (`±0.1 dB`), because step lengths near the photon sphere ($h \approx 0.10$) are already small relative to Gaussian scale ($s \approx 0.45$). The curvature-aware term provides its clearest edge in coarse-step regimes (`step_coeff=0.095`: `35.22` vs. `35.03 dB`) and complex helical geometry (`double_helix_spiral`: `30.69` vs. `30.63 dB`).
 
+---
+
+## 6. Stage D & Stage E Follow-Up
+
+- **Stage D Audit ([STAGE_D_RESULTS.md](file:///C:/Users/Khushi/Desktop/My%20Projects/sing2/docs/STAGE_D_RESULTS.md)):** Isolated Stage C's local `tidal_J` + $|\det\mathbf{J}|^{-1/2}$ on independent `DOPRI5` datasets, confirming it produced zero statistically significant gain over `uncorrected_erf`.
+- **Stage E Final Evaluation ([STAGE_E_RESULTS.md](file:///C:/Users/Khushi/Desktop/My%20Projects/sing2/docs/STAGE_E_RESULTS.md)):** Compared `central_ray`, `explicit_subray_3x3`, `explicit_subray_5x5`, trace-matched `isotropic_ewa`, `sachs_ewa`, and `stage_c_local` on independent `DOPRI5 3×3` finite-aperture observations (`thick_tilted_torus`, $n=5$ paired seeds): `explicit_subray_3x3` reached `35.77 dB` (`314.4 s`), `isotropic_ewa` `32.74 dB` (`92.4 s`), `sachs_ewa` `32.44 dB` (`92.9 s`), and `central_ray` `30.87 dB` (`38.9 s`).
+

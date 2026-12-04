@@ -57,10 +57,6 @@ sing2/
 
 | Phase | Deliverable | Status |
 | :--- | :--- | :--- |
-| **Phase 0** | Literature audit & novelty statement | Completed (`docs/RELATED_WORK.md`) |
-| **Phase 1** | CPU reference solver & 4 physics tests | Completed & Passing (`tests/test_physics.py`) |
-| **Phase 2** | Differentiable PyTorch RK4 & 3 gradient tests | Completed & Passing (`tests/test_gradients.py`) |
-| **Phase 3** | Synthetic datasets (`warped_torus`, `binary_spiral`) & baselines | Completed (`src/data/synthetic.py`, `src/baselines/neural_field.py`) |
-| **Phase 4** | Curvature-aware 3DGS + ray-transfer Jacobian | Completed (`src/models/gaussian_field.py`) |
-| **Phase 5–7** | Benchmarks, ablations, mass recovery & 6-view stress test | Completed (`results/benchmark_summary.json`) |
-| **Stage A** | Full mathematical & engineering documentation | In Progress (`docs/*.md`) |
+| **Stage A–C** | Core implementation, Stage A docs, Stage B validation (14 tests), Stage C benchmarks | Completed (`main` @ `7bfef6c`) |
+| **Stage D** | Mathematical audit ($6\times 6$ variational ODE, Sachs Jacobi map), independent `DOPRI5` GT | Completed (`stage-d-audit` @ `112988e`) |
+| **Stage E** | Explicit subray baselines (`3×3`, `5×5`), isotropic vs. Sachs-Jacobi EWA, 23 passing tests | Completed (`stage-e-curved-ray-gaussian`) |
