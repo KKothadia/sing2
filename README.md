@@ -90,7 +90,7 @@ All experiments were designed with two methodological guardrails:
 
 ---
 
-## 6. What Did Not Work & Honest Lessons Learned
+## 6. What Did Not Work & Lessons Learned
 
 One goal of publishing this repository cleanly is documenting negative results and boundaries rather than hiding them:
 
